@@ -1,0 +1,276 @@
+@charset "utf-8";
+
+
+@keyframes scrollLeft {
+    0% {transform:translateX(0);}
+    100% {transform:translateX(-50%);}
+}
+
+
+.ws-pr-tab-wrap {display:flex; justify-content:center; align-items:center;}
+.ws-pr-tab-wrap > button {
+    display:grid; place-items:center;
+    background:#e1e1e1;
+    border-radius:10px;
+}
+.ws-pr-tab-wrap > button.on {color:#fff; background:#a8b774;}
+.ws-pr-con-wrap > div {display:none;}
+.ws-pr-con-wrap > div.on {display:block;}
+
+
+.ws-ows-marquee-container {
+    position:relative;
+    width:100%;
+    overflow:hidden;
+}
+.ws-ows-marquee-container:hover > .ws-ows-marquee-track {animation-play-state:paused;}
+.ws-ows-marquee-track {
+    display:flex;
+    width:max-content;
+    animation:scrollLeft 25s linear infinite;
+}
+.ws-ows-marquee-track li {
+    display:flex; justify-content:center; align-items:center;
+    position:relative;
+    text-align:center;
+    border-radius:10px;
+    overflow:hidden;
+    flex-shrink:0;
+}
+.ws-ows-marquee-track li:hover > .ws-ows-hover {
+    position:absolute; top:0;
+    opacity:1;
+}
+.ws-ows-hover {
+    position:absolute; top:300px;
+    width:100%; height:100%;
+    background:rgba(246,246,246,0.8);
+    border-radius:10px;
+    transition:all 0.3s ease-out 0.15s;
+    opacity:0;
+}
+
+
+
+@media screen and (min-width:1400px) {
+    .ws-bn-bg {background:url('../imgs/walkingspots/ws-banner-dt.jpg') no-repeat center/cover;}
+
+    .ws-pr-tab-wrap {gap:30px;}
+    .ws-pr-tab-wrap button {width:200px; height:50px;}
+    .ws-pr-tab-con {
+        width:100%; margin-top:30px; padding:50px;
+        text-align:center;
+        background:#fdf7ed;
+        border-radius:10px;
+    }
+    .ws-pr-tab-con > p {width:320px; margin:0 auto;}
+    .ws-pr-img-wrap {display:flex; margin-top:50px; gap:50px;}
+    .ws-pr-img-wrap div {height:450px; border-radius:10px;}
+    .ws-pr-img1 {width:700px;}
+    .ws-pr-img2 {width:450px;}
+    .ws-pr-con1-img1 {background:url('../imgs/walkingspots/ws-pr-left-01-dt.jpg') no-repeat center/cover;}
+    .ws-pr-con1-img2 {background:url('../imgs/walkingspots/ws-pr-right-01-dt.jpg') no-repeat center/cover;}
+    .ws-pr-con2-img1 {background:url('../imgs/walkingspots/ws-pr-left-02-dt.jpg') no-repeat center/cover;}
+    .ws-pr-con2-img2 {background:url('../imgs/walkingspots/ws-pr-right-02-dt.jpg') no-repeat center/cover;}
+    .ws-pr-con3-img1 {background:url('../imgs/walkingspots/ws-pr-left-03-dt.jpg') no-repeat center/cover;}
+    .ws-pr-con3-img2 {background:url('../imgs/walkingspots/ws-pr-right-03-dt.jpg') no-repeat center/cover;}
+    .ws-pr-txt-wrap {display:flex; margin-top:50px; gap:50px;}
+    .ws-pr-txt-wrap li {
+        display:flex; flex-direction:column; justify-content:center; align-items:center;
+        width:100%; padding:40px 0; gap:20px;
+        line-height:1.4;
+        background:#f9e8d3;
+        border-radius:10px;
+    }
+    .ws-pr-title {font-size:20px;}
+    .ws-pr-line, .ws-pr-desc {width:200px;}
+    .ws-pr-line {height:1px; background:#000;}
+
+
+    .ws-ows-marquee-track li {width:400px; height:300px; margin-left:50px;}
+    .ws-ows-marquee-track li:nth-child(5n+1) {background:url('../imgs/walkingspots/ws-ows-slide-01-dt-tb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li:nth-child(5n+2) {background:url('../imgs/walkingspots/ws-ows-slide-02-dt-tb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li:nth-child(5n+3) {background:url('../imgs/walkingspots/ws-ows-slide-03-dt-tb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li:nth-child(5n+4) {background:url('../imgs/walkingspots/ws-ows-slide-04-dt-tb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li:nth-child(5n+5) {background:url('../imgs/walkingspots/ws-ows-slide-05-dt-tb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li p {
+        position:absolute; top:50%;
+        font-size:30px; color:#fff;
+        transform:translateY(-50%);
+        transition:all 0.3s ease;
+        z-index:2;
+    }
+    .ws-ows-marquee-track li:hover > p {
+        top:35%;
+        color:#222;
+    }
+    
+    .btn {top:50%;}
+}
+
+
+
+@media screen and (min-width:1050px) and (max-width:1399px) {
+    .ws-bn-bg {background:url('../imgs/walkingspots/ws-banner-dt.jpg') no-repeat center/cover;}
+	
+	.ws-pr-tab-wrap {gap:30px;}
+    .ws-pr-tab-wrap button {width:180px; height:50px;}
+    .ws-pr-tab-con {
+        width:1000px; margin:30px auto 0; padding:30px;
+        text-align:center;
+        background:#fdf7ed;
+        border-radius:10px;
+    }
+    .ws-pr-tab-con > p {width:310px; margin:0 auto;}
+    .ws-pr-img-wrap {display:flex; margin-top:30px; gap:30px;}
+    .ws-pr-img-wrap div {height:350px; border-radius:10px;}
+    .ws-pr-img1 {width:560px;}
+    .ws-pr-img2 {width:350px;}
+    .ws-pr-con1-img1 {background:url('../imgs/walkingspots/ws-pr-left-01-hd.jpg') no-repeat center/cover;}
+    .ws-pr-con1-img2 {background:url('../imgs/walkingspots/ws-pr-right-01-hd.jpg') no-repeat center/cover;}
+    .ws-pr-con2-img1 {background:url('../imgs/walkingspots/ws-pr-left-02-hd.jpg') no-repeat center/cover;}
+    .ws-pr-con2-img2 {background:url('../imgs/walkingspots/ws-pr-right-02-hd.jpg') no-repeat center/cover;}
+    .ws-pr-con3-img1 {background:url('../imgs/walkingspots/ws-pr-left-03-hd.jpg') no-repeat center/cover;}
+    .ws-pr-con3-img2 {background:url('../imgs/walkingspots/ws-pr-right-03-hd.jpg') no-repeat center/cover;}
+    .ws-pr-txt-wrap {display:flex; margin-top:30px; gap:30px;}
+    .ws-pr-txt-wrap li {
+        display:flex; flex-direction:column; justify-content:center; align-items:center;
+        width:100%; padding:40px 0; gap:20px;
+        line-height:1.4;
+        background:#f9e8d3;
+        border-radius:10px;
+    }
+    .ws-pr-title {font-size:20px;}
+    .ws-pr-line, .ws-pr-desc {width:200px;}
+    .ws-pr-line {height:1px; background:#000;}
+
+
+    .ws-ows-marquee-track li {width:400px; height:300px; margin-left:30px;}
+    .ws-ows-marquee-track li:nth-child(5n+1) {background:url('../imgs/walkingspots/ws-ows-slide-01-dt-tb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li:nth-child(5n+2) {background:url('../imgs/walkingspots/ws-ows-slide-02-dt-tb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li:nth-child(5n+3) {background:url('../imgs/walkingspots/ws-ows-slide-03-dt-tb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li:nth-child(5n+4) {background:url('../imgs/walkingspots/ws-ows-slide-04-dt-tb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li:nth-child(5n+5) {background:url('../imgs/walkingspots/ws-ows-slide-05-dt-tb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li p {
+        position:absolute; top:50%;
+        font-size:27px; color:#fff;
+        transform:translateY(-50%);
+        transition:all 0.3s ease;
+        z-index:2;
+    }
+    .ws-ows-marquee-track li:hover > p {
+        top:35%;
+        color:#222;
+    }
+    
+    .btn {top:50%;}
+}
+
+
+
+@media screen and (min-width:750px) and (max-width:1049px) {
+    .ws-bn-bg {background:url('../imgs/walkingspots/ws-banner-tb.jpg') no-repeat center/cover;}
+    
+    .ws-pr-tab-wrap {gap:20px;}
+    .ws-pr-tab-wrap button {width:160px; height:50px;}
+    .ws-pr-tab-con {
+        max-height:1280px; margin-top:20px; padding-top:30px;
+        text-align:center;
+    }
+    div.ws-pr-con1 {background:url('../imgs/walkingspots/ws-pr-left-01-tb.jpg') no-repeat center/cover;}
+    div.ws-pr-con2 {background:url('../imgs/walkingspots/ws-pr-left-02-tb.jpg') no-repeat center/cover;}
+    div.ws-pr-con3 {background:url('../imgs/walkingspots/ws-pr-left-03-tb.jpg') no-repeat center/cover;}
+    .ws-pr-tab-con > p {width:290px; margin:0 auto; color:#fff;}
+    .ws-pr-img-wrap {display:none;}
+    .ws-pr-txt-wrap {
+        display:flex; justify-content:center; align-items: center;
+        margin:0 auto; padding:30px; gap:30px;
+        flex-wrap:wrap-reverse;
+    }
+    .ws-pr-txt-wrap li {
+        display:flex; flex-direction:column; justify-content:center; align-items:center;
+        padding:40px; gap:20px;
+        line-height:1.4;
+        background:rgba(249,232,211,0.85);
+        border-radius:10px;
+    }
+    .ws-pr-title {font-size:20px;}
+    .ws-pr-line, .ws-pr-desc {width:200px;}
+    .ws-pr-line {height:1px; background:#000;}
+
+
+    .ws-ows-marquee-track li {width:400px; height:300px; margin-left:30px;}
+    .ws-ows-marquee-track li:nth-child(5n+1) {background:url('../imgs/walkingspots/ws-ows-slide-01-dt-tb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li:nth-child(5n+2) {background:url('../imgs/walkingspots/ws-ows-slide-02-dt-tb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li:nth-child(5n+3) {background:url('../imgs/walkingspots/ws-ows-slide-03-dt-tb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li:nth-child(5n+4) {background:url('../imgs/walkingspots/ws-ows-slide-04-dt-tb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li:nth-child(5n+5) {background:url('../imgs/walkingspots/ws-ows-slide-05-dt-tb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li p {
+        position:absolute; top:50%;
+        font-size:27px; color:#fff;
+        transform:translateY(-50%);
+        transition:all 0.3s ease;
+        z-index:2;
+    }
+    .ws-ows-marquee-track li:hover > p {
+        top:35%;
+        color:#222;
+    }
+    
+    .btn {top:50%;}
+}
+
+
+
+@media screen and (max-width:749px) {
+    .ws-bn-bg {background:url('../imgs/walkingspots/ws-banner-mb.jpg') no-repeat center/cover;}
+
+    .ws-pr-tab-wrap {gap:20px;}
+    .ws-pr-tab-wrap button {width:90px; height:50px;}
+    .ws-pr-tab-con {
+        max-height:1920px; margin-top:20px; padding:30px 0;
+        text-align:center;
+    }
+    div.ws-pr-con1 {background:url('../imgs/walkingspots/ws-pr-01-mb.jpg') no-repeat center/cover;}
+    div.ws-pr-con2 {background:url('../imgs/walkingspots/ws-pr-02-mb.jpg') no-repeat center/cover;}
+    div.ws-pr-con3 {background:url('../imgs/walkingspots/ws-pr-03-mb.jpg') no-repeat center/cover;}
+    .ws-pr-tab-con > p {width:290px; margin:0 auto; color:#fff;}
+    .ws-pr-img-wrap {display:none;}
+    .ws-pr-txt-wrap {
+        display:flex; flex-direction:column; align-items:center;
+        width:350px; margin:20px auto 0; padding:20px; gap:20px;
+        background:rgba(253,247,237,0.5);
+        border-radius:10px;
+    }
+    .ws-pr-txt-wrap li {
+        display:flex; flex-direction:column; justify-content:center; align-items:center;
+        width:100%; padding:40px 0; gap:20px;
+        line-height:1.4;
+        background:rgba(249,232,211,0.7);
+        border-radius:10px;
+    }
+    .ws-pr-title {font-size:20px;}
+    .ws-pr-line, .ws-pr-desc {width:200px;}
+    .ws-pr-line {height:1px; background:#000;}
+
+
+    .ws-ows-marquee-track li {width:310px; height:233px; margin-left:30px;}
+    .ws-ows-marquee-track li:nth-child(5n+1) {background:url('../imgs/walkingspots/ws-ows-slide-01-mb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li:nth-child(5n+2) {background:url('../imgs/walkingspots/ws-ows-slide-02-mb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li:nth-child(5n+3) {background:url('../imgs/walkingspots/ws-ows-slide-03-mb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li:nth-child(5n+4) {background:url('../imgs/walkingspots/ws-ows-slide-04-mb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li:nth-child(5n+5) {background:url('../imgs/walkingspots/ws-ows-slide-05-mb.jpg') no-repeat center/cover;}
+    .ws-ows-marquee-track li p {
+        position:absolute; top:50%;
+        font-size:24px; color:#fff;
+        transform:translateY(-50%);
+        transition:all 0.3s ease;
+        z-index:2;
+    }
+    .ws-ows-marquee-track li:hover > p {
+        top:35%;
+        color:#222;
+    }
+
+    .btn {top:50%;}
+}

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.walkies.mappers.admin.staff">
+
+	<!-- 아이디 중복 확인 -->
+	<select id="idcheck" parameterType="String" resultType="org.walkies.admin.staff.AdminStaffVO">
+		select * from tbl_staff
+		where staff_id = #{staff_id}
+	</select>
+
+	<!-- 직원 등록 -->
+	<insert id="register" parameterType="org.walkies.admin.staff.AdminStaffVO">
+		insert into tbl_staff
+		(
+			staff_id
+			, staff_pw
+			, staff_name
+			, staff_gender
+			, staff_part
+			, staff_position
+			, staff_mail
+			, staff_phone
+			, staff_approval
+			, staff_regdate
+			, staff_moddate
+		)
+		values
+		(
+			#{staff_id}
+			, #{staff_pw}
+			, #{staff_name}
+			, #{staff_gender}
+			, #{staff_part}
+			, #{staff_position}
+			, #{staff_mail}
+			, #{staff_phone}
+			, #{staff_approval}
+			, now()
+			, now()
+		)
+	</insert>
+	
+	<!-- 전체 직원 목록 -->
+	<select id="getStaffList" resultType="org.walkies.admin.staff.AdminStaffVO">
+		select * from tbl_staff
+		where staff_approval = 1
+	</select>
+	
+	<!-- 비승인 직원 목록 -->
+	<select id="getDisapprovalList" resultType="org.walkies.admin.staff.AdminStaffVO">
+		select * from tbl_staff
+		where staff_approval = 0
+		order by staff_moddate desc
+	</select>
+	
+	<!-- 직원 조회 -->
+	<select id="getStaffOne" parameterType="String" resultType="org.walkies.admin.staff.AdminStaffVO">
+		select * from tbl_staff
+		where staff_id = #{staff_id}
+	</select>
+	
+	<!-- 부서별 직원 목록 -->
+	<select id="getPartList" parameterType="String" resultType="org.walkies.admin.staff.AdminStaffVO">
+		select * from tbl_staff
+		where staff_part = #{staff_part}
+	</select>
+	
+	<!-- 직원 수정 -->
+	<update id="modify" parameterType="org.walkies.admin.staff.AdminStaffVO">
+		update tbl_staff set
+			staff_name = #{staff_name}
+			, staff_gender = #{staff_gender}
+			, staff_part = #{staff_part}
+			, staff_position = #{staff_position}
+			, staff_mail = #{staff_mail}
+			, staff_phone = #{staff_phone}
+			, staff_moddate = now()
+		where staff_id = #{staff_id}
+	</update>
+	
+	<!-- 직원 삭제 -->
+	<delete id="delete" parameterType="String">
+		delete from tbl_staff
+		where staff_id = #{staff_id}
+	</delete>
+	
+	<!-- 직원 승인 -->
+	<update id="setApproval" parameterType="String">
+		update tbl_staff set
+			staff_approval = 1
+		where staff_id = #{staff_id}
+	</update>
+	
+	
+	
+	
+	<!-- 로그인 -->
+	<select id="login" parameterType="org.walkies.admin.staff.AdminStaffVO" resultType="org.walkies.admin.staff.AdminStaffVO">
+		select * from tbl_staff
+		where staff_id = #{staff_id}
+	</select>
+	
+	<!-- 아이디 찾기 -->
+	<select id="idFind" parameterType="org.walkies.admin.staff.AdminStaffVO" resultType="org.walkies.admin.staff.AdminStaffVO">
+		select * from tbl_staff
+		where staff_name = #{staff_name} and staff_mail = #{staff_mail} and staff_phone = #{staff_phone}
+	</select>
+	
+	<!-- 비밀번호 재설정 -->
+	<update id="resetPwd" parameterType="org.walkies.admin.staff.AdminStaffVO">
+		update tbl_staff set
+			staff_pw = #{staff_pw}
+		where staff_id = #{staff_id} and staff_name = #{staff_name} and staff_phone = #{staff_phone}
+	</update>
+
+</mapper>

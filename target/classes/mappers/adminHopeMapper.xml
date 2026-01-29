@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.walkies.mappers.admin.hope">
+	
+	<!-- 희망 용품 목록 -->
+	<select id="getHopeItemList" resultType="org.walkies.domain.HopeItemDTO">
+		select
+			hi.hi_no
+			, hi.hi_name
+			, hi.hi_brand
+			, hi.hi_manufacturer
+			, hi.hi_year
+			, hi.hi_result
+			, hi.hi_regdate
+			, hi.hi_moddate
+			, hi.mb_id
+			, m.mb_name
+			, m.mb_nickname
+			, m.mb_phone
+		from tbl_hope_item as hi
+			join tbl_member as m
+			on hi.mb_id = m.mb_id
+		order by hi.hi_moddate desc
+	</select>
+	
+	<!-- 희망 용품 입고 완료 변경 -->
+	<update id="setStock" parameterType="int">
+		update tbl_hope_item set
+			hi_result = 1
+		where hi_no = #{hi_no}
+	</update>
+
+</mapper>

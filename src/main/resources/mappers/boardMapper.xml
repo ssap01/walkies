@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.walkies.mappers.board">
+
+	<insert id="register" parameterType="org.walkies.board.BoardVO">
+		insert into tbl_board (
+			bno
+			,writer
+			,title
+			,content
+			,viewCnt
+			,replyCnt
+			,reg_date
+			,mod_date
+		) values (
+			null
+			, #{writer}
+			, #{title}
+			, #{content}
+			, 0
+			, 0
+			, now()
+			, now()
+		)
+	</insert>
+	
+<!--
+	<select id="getBoardNum" resultType="int">
+		select bno from tbl_board
+		order by bno desc
+		limit 0, 1
+	</select>
+-->	
+	
+	<select id="getBoardList" resultType="org.walkies.board.BoardVO">
+		select * from tbl_board
+		order by bno desc
+	</select>
+	
+	
+	<select id="getCount" resultType="int">
+		select count(*) from tbl_board
+	</select>
+	
+	
+	<update id="upCount">
+		update tbl_board set
+			viewCnt = viewCnt + 1
+		where bno = #{bno}
+	</update>
+	
+	
+	<select id="getBoardOne" resultType="org.walkies.board.BoardVO">
+		select * from tbl_board
+		where bno = #{bno}
+	</select>
+	
+	
+	<update id="update" parameterType="org.walkies.board.BoardVO">
+		update tbl_board set
+			title = #{title}
+			, content = #{content}
+			, mod_date = now()
+		where bno = #{bno}
+	</update>
+	
+	
+	<delete id="delete" parameterType="int">
+		delete from tbl_board
+		where bno = #{bno}
+	</delete>
+
+	
+	<update id="upReplyCnt">
+		update tbl_board set
+			replyCnt = replyCnt + 1
+		where bno = #{bno}
+	</update>
+	
+	
+	<update id="downReplyCnt">
+		update tbl_board set
+			replyCnt = replyCnt - 1
+		where bno = #{bno}
+	</update>
+	
+	<!--
+	<update id="downReplyCnt" parameterType="hashMap">
+		update tbl_board set
+			replyCnt = replyCnt + #{amount}
+		where bno = #{bno}
+	</update>
+	-->
+
+</mapper>

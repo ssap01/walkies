@@ -1,0 +1,348 @@
+create database walkies; -- walkies 데이터베이스 생성한다.
+
+show databases; -- 모든 데이터베이스 출력하여 walkies 데이터베이스 생성을 확인한다.
+
+use walkies; -- walkies 테이터베이스 선택한다.
+
+
+
+drop table tbl_staff; -- tbl_staff 테이블 삭제한다.
+
+
+########## 직원 관리 테이블 ##########
+create table tbl_staff ( -- tbl_staff 테이블 생성한다.
+	staff_id    char(20)    comment '아이디',
+	staff_pw    varchar(100)    not null    comment '비밀번호',
+	staff_name    varchar(30)    not null    comment '이름',
+	staff_gender    char(1)    comment '성별(m:남성, w:여성)',
+	staff_part    varchar(10)    comment '부서',
+	staff_position    varchar(10)    comment '직급',
+	staff_mail    varchar(50)    not null    comment '메일',
+	staff_phone    char(13)    not null    comment '전화번호',
+	staff_approval    int    not null    default 0    comment '승인여부(1:승인, 0:미승인)',
+	staff_regdate   datetime    comment '등록일',
+	staff_moddate   datetime    comment '수정일',
+	primary key (staff_id)
+) comment '직원 테이블';
+
+alter table tbl_staff
+drop column staff_mail;
+
+alter table tbl_staff
+add column staff_mail varchar(50) not null comment '메일' after staff_position;
+
+alter table tbl_staff
+modify column staff_mail varchar(50) not null comment '메일';
+
+alter table tbl_staff
+modify column staff_phone char(13) not null comment '전화번호';
+
+
+
+
+-- 직원 등록
+insert into tbl_staff
+(
+	staff_id
+	, staff_pw
+	, staff_name
+	, staff_gender
+	, staff_part
+	, staff_position
+	, staff_mail
+	, staff_phone
+	, staff_approval
+	, staff_regdate
+	, staff_moddate
+)
+values
+(
+	'admin'
+	, '1234'
+	, '관리자'
+	, 'm'
+	, '전산실'
+	, '과장'
+	, 'admin@walkies.com'
+	, '010-1111-2222'
+	, 1
+	, now()
+	, now()
+);
+
+
+-- 아이디와 일치하는 직원 조회
+select * from tbl_staff
+where staff_id = 'admin';
+
+-- 전체 직원 조회
+select * from tbl_staff;
+
+-- 직원 승인
+update tbl_staff set
+	staff_approval = 1
+where staff_id = 'syncjang';
+
+-- 부서별 직원 조회
+select * from tbl_staff
+where staff_part = '관리부';
+
+-- 아이디와 일치하는 직원 수정
+update tbl_staff set
+	staff_name = '홍길동'
+	, staff_gender = 'm'
+	, staff_part = '관리부'
+	, staff_position = '대리'
+	, staff_mail = 'hong@walkies.org'
+	, staff_phone = '010-7777-7777'
+	, staff_moddate = now()
+where staff_id = 'hong';
+
+-- 아이디와 일치하는 직원 삭제
+delete from tbl_staff
+where staff_id = 'hong';
+
+-- 아이디 찾기
+select * from tbl_staff
+where staff_name = '홍길동' and staff_mail = 'hong@walkies.org' and staff_phone = '010-7777-7777'
+
+-- 비밀번호 재설정
+update tbl_staff set
+	staff_pw = '3564'
+where staff_id = 'syncjang' and staff_name = '씽크장' and staff_phone = '010-3333-3333'
+
+
+
+
+
+########## 용품 관리 테이블 ##########
+create table tbl_item ( -- tbl_item 테이블 생성한다.
+	im_no    int    auto_increment    comment '용품번호',
+	staff_id    char(20)    not null    comment '직원아이디',
+	im_name    varchar(50)    not null    comment '용품이름',
+	im_brand    varchar(50)    not null    comment '브랜드',
+	im_manufacturer    varchar(50)    not null    comment '제조사',
+	im_year    char(10)    not null    comment '제조연도',
+	im_rental_price	int	comment '대여가격',
+	im_type		varchar(20)	comment '용품유형(장난감 등)',
+	im_thumbnail    varchar(100)    comment '용품사진',
+	im_content	text		comment '용품상세설명',
+	im_model_no    varchar(30)    not null    comment '모델번호',
+	im_serial_no    varchar(30)    not null    comment '일련번호',
+	im_rental_able    int    not null    default 0    comment '전시여부(0:입고전, 1:전시, 2:대여중)',
+	im_regdate   datetime    comment '등록일',
+	im_moddate   datetime    comment '수정일',
+	primary key (im_no),
+	foreign key (staff_id) references tbl_staff (staff_id)
+) comment '용품 테이블';
+
+
+########## 용품 댓글 테이블 ##########
+create table tbl_item_reply (
+	re_no    int    auto_increment    comment '댓글번호',
+    im_no    int    not null    comment '용품번호',
+    re_writer    varchar(30)		not null    comment '작성자',
+    re_content    text        comment '댓글내용',
+    re_regdate    date        comment '작성일',
+	primary key (re_no),
+	foreign key (im_no) references tbl_item (im_no)
+) comment '용품 댓글 테이블';
+
+
+
+
+
+########## 회원 관리 테이블 ##########
+create table tbl_member ( -- tbl_member 테이블 생성한다.
+	mb_id    char(20)    comment '아이디',
+	mb_pw    varchar(100)    not null    comment '비밀번호',
+	mb_name    varchar(30)    not null    comment '이름',
+	mb_nickname    varchar(30)    not null    comment '별칭',
+	mb_gender    char(1)    comment '성별(m:남성, w:여성)',
+	mb_mail    varchar(50)    not null    comment '메일',
+	mb_phone    char(13)    not null    comment '전화번호',
+	mb_zipcode    char(7)    comment '우편번호',
+	mb_addr    varchar(200)    comment '주소',
+	mb_state    int    not null    default 1    comment '회원여부(1:회원, 0:비회원)',
+	mb_regdate   datetime    comment '등록일',
+	mb_moddate   datetime    comment '수정일',
+	primary key (mb_id),
+	unique (mb_nickname)
+) comment '회원테이블';
+
+
+
+########## 주소 테이블 ##########
+create table tbl_address (
+	zipcode	char(7)	comment '우편번호',
+	area1	char(15)	comment '도시/도',
+	area2	char(30)	comment '구/군',
+	area3	char(40)	comment '동/면',
+	area4	char(30)	comment '번지'
+) comment '주소테이블';
+
+
+
+
+
+########## 용품 대여 테이블 ##########
+create table tbl_rental_item ( -- tbl_rental_item 테이블 생성한다.
+	ri_no    int		auto_increment    comment '대여번호',
+	im_no    int    not null    comment '용품번호',
+	mb_id    char(20)    not null    comment '회원아이디',
+	ri_start_date    date    not null    comment '대여시작일',
+	ri_end_date    date    not null    comment '대여종료일',
+	ri_return_date    date    comment '대여반납일',
+	ri_regdate   datetime    comment '등록일',
+	ri_moddate   datetime    comment '수정일',
+	primary key (ri_no),
+	foreign key (im_no) references tbl_item (im_no),
+	foreign key (mb_id) references tbl_member (mb_id)
+) comment '용품대여테이블';
+
+
+
+
+
+########## 희망 용품 요청 테이블 ##########
+create table tbl_hope_item ( -- tbl_hope_item 테이블 생성한다.
+	hi_no    int		auto_increment    comment '요청번호',
+	mb_id    char(20)    not null    comment '회원아이디',
+	hi_name    varchar(50)    not null    comment '용품이름',
+	hi_brand    varchar(50)    not null    comment '브랜드',
+	hi_manufacturer    varchar(50)    not null    comment '제조사',
+	hi_year    char(10)    not null    comment '제조연도',
+	hi_result	int	not null	default 0	comment '입고상태(0:입고전, 1:입고완료)',
+	hi_regdate   datetime    comment '등록일',
+	hi_moddate   datetime    comment '수정일',
+	primary key (hi_no),
+	foreign key (mb_id) references tbl_member (mb_id)
+) comment '희망용품요청테이블';
+
+
+
+
+
+########## 게시판 테이블 ##########
+create table tbl_board (
+	bno    int		auto_increment		comment '번호',
+	writer    varchar(30)	not null	comment '작성자',
+	title    varchar(100)	not null	comment '제목',
+	content    text	not null	comment '내용',
+	viewCnt		int	default 0		comment '조회수',
+	replyCnt    int		default 0		comment '댓글수',
+	reg_date		datetime		comment '작성일',
+	mod_date		datetime		comment '수정일',
+	primary key (bno)
+) comment '게시판 테이블';
+
+
+insert into tbl_board (
+   bno
+  ,writer
+  ,title
+  ,content
+  ,viewCnt
+  ,replyCnt
+  ,reg_date
+  ,mod_date
+) VALUES (
+   NULL -- bno - IN int(11)
+  ,'게시물 테스트 작성자01' -- writer - IN varchar(30)
+  ,'게시물 테스트 제목01' -- title - IN varchar(100)
+  ,'게시물 테스트 내용01' -- content - IN text
+  ,0   -- viewCnt - IN int(11)
+  ,0   -- replyCnt - IN int(11)
+  ,now()  -- reg_date - IN datetime
+  ,now()  -- mod_date - IN datetime
+);
+
+
+
+alter table tbl_board
+add column staff_id char(20) comment '아이디' after bno;
+
+alter table tbl_board
+add constraint fk_staff_id
+foreign key (staff_id) references tbl_staff (staff_id);
+
+alter table tbl_board
+drop foreign key fk_staff_id;
+
+alter table tbl_board
+drop column staff_id;
+
+
+
+##### 인서트 셀렉트문 : 기존 테이블의 데이터를 선택해서 저장한다.
+insert into tbl_board (title, content, writer, reg_date, mod_date)
+select title, content, writer, reg_date, mod_date from tbl_board;
+
+
+
+
+
+########## 댓글 테이블 ##########
+create table tbl_reply (
+	rno	int	auto_increment		comment '번호',
+	bno	int	not null	comment '게시물번호',
+	writer	varchar(30)	not null	comment '작성자',
+	content	text		not null	comment '내용',
+	reg_date		datetime		comment '작성일',
+	primary key (rno),
+	foreign key (bno) references tbl_board (bno)
+) comment '댓글 테이블';
+
+
+
+
+
+########## 장바구니 테이블 ##########
+create table tbl_cart (
+    cno		int          not null		auto_increment    comment '장바구니번호',
+    im_no    int    not null    comment '용품번호',
+    mb_id    char(20)    not null    comment '회원아이디',
+    stock	int	comment '수량',
+    reg_date		date		comment '등록일',
+    primary key(cno),
+    foreign key (im_no) references tbl_item (im_no),
+    foreign key (mb_id) references tbl_member (mb_id)
+) comment '장바구니 테이블';
+
+
+
+
+
+########## 첨부 파일 테이블 ##########
+create table tbl_attach (
+	uuid		varchar(100)	not null	comment '랜덤접두사',
+	uploadPath		varchar(200)	not null	comment '업로드경로',
+	fileName		varchar(100)	not null	comment '파일명',
+	fileType	varchar(5)	default 'I'		comment '이미지여부',
+	bno	int	comment '게시물번호',
+	primary key (uuid),
+	foreign key (bno) references tbl_board (bno)
+) comment '첨부 파일 테이블';
+
+
+
+
+
+########## 펫 테이블 ##########
+create table tbl_pet (
+    pet_no    int    auto_increment    comment '펫번호',
+    mb_id    char(20)    not null    comment '회원아이디',
+    pet_name    varchar(50)    not null    comment '펫이름',
+    pet_breed    varchar(50)    comment '펫품종',
+    pet_birth    date    comment '생년월일',
+    pet_weight    smallint    comment '몸무게(kg)',
+    pet_gender    char(1)    comment '성별(m:수컷, f:암컷)',
+    pet_regdate    datetime    comment '등록일',
+    pet_moddate    datetime    comment '수정일',
+    primary key (pet_no),
+    foreign key (mb_id) references tbl_member(mb_id)
+) comment '펫 테이블';
+
+
+
+

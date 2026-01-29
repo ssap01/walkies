@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.walkies.mappers.user.member">
+
+	<!-- 아이디 중복 확인 -->
+	<select id="idcheck" parameterType="String" resultType="org.walkies.domain.MemberVO">
+		select * from tbl_member
+		where mb_id = #{mb_id}
+	</select>
+	
+	<!-- 닉네임 중복 확인 -->
+	<select id="nickcheck" parameterType="String" resultType="org.walkies.domain.MemberVO">
+		select * from tbl_member
+		where mb_nickname = #{mb_nickname}
+	</select>
+	
+	<!-- 우편 번호 찾기 -->
+	<select id="getZipcode" resultType="org.walkies.domain.AddressDTO">
+		select * from tbl_address
+		where area3 like concat('%', #{area3}, '%')
+	</select>
+
+	<!-- 회원 가입 -->
+	<insert id="register" parameterType="org.walkies.domain.MemberVO">
+		insert into tbl_member
+		(
+			mb_id
+			, mb_pw
+			, mb_name
+			, mb_nickname
+			, mb_gender
+			, mb_mail
+			, mb_phone
+			, mb_zipcode
+			, mb_addr
+			, mb_state
+			, mb_regdate
+			, mb_moddate
+		)
+		values
+		(
+			#{mb_id}
+			, #{mb_pw}
+			, #{mb_name}
+			, #{mb_nickname}
+			, #{mb_gender}
+			, #{mb_mail}
+			, #{mb_phone}
+			, #{mb_zipcode}
+			, #{mb_addr}
+			, 1
+			, now()
+			, now()
+		)
+	</insert>
+	
+	<!-- 회원 조회 -->
+	<select id="getMemberOne" parameterType="String" resultType="org.walkies.domain.MemberVO">
+		select * from tbl_member
+		where mb_id = #{mb_id}
+	</select>
+	
+	<!-- 회원 수정 -->
+	<update id="modify" parameterType="org.walkies.domain.MemberVO">
+		update tbl_member set
+			mb_name = #{mb_name}
+			, mb_gender = #{mb_gender}
+			, mb_mail = #{mb_mail}
+			, mb_phone = #{mb_phone}
+			, mb_zipcode = #{mb_zipcode}
+			, mb_addr = #{mb_addr}
+			, mb_moddate = now()
+		where mb_id = #{mb_id}
+	</update>
+	
+	<!-- 회원 삭제(휴면 설정) -->
+	<update id="delete" parameterType="String">
+		update tbl_member set
+			mb_state = 0
+		where mb_id = #{mb_id}
+	</update>
+	
+	
+	
+	
+	
+	<!-- 로그인 -->
+	<select id="login" resultType="org.walkies.domain.MemberVO">
+		select * from tbl_member
+		where mb_id = #{mb_id}
+	</select>
+	
+	<!-- 아이디 찾기 -->
+	<select id="idFind" parameterType="org.walkies.domain.MemberVO" resultType="org.walkies.domain.MemberVO">
+		select * from tbl_member
+		where mb_name = #{mb_name} and mb_mail = #{mb_mail} and mb_phone = #{mb_phone}
+	</select>
+	
+	<!-- 비밀번호 재설정 -->
+	<update id="resetPwd" parameterType="org.walkies.domain.MemberVO">
+		update tbl_member set
+			mb_pw = #{mb_pw}
+		where mb_name = #{mb_name} and mb_id = #{mb_id} and mb_phone = #{mb_phone}
+	</update>
+
+</mapper>

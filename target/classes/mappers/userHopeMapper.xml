@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.walkies.mappers.user.hope">
+
+	<!-- 희망 용품 요청 -->
+	<insert id="register" parameterType="org.walkies.domain.HopeItemVO">
+		insert into tbl_hope_item
+		(
+			mb_id
+			, hi_name
+			, hi_brand
+			, hi_manufacturer
+			, hi_year
+			, hi_regdate
+			, hi_moddate
+		)
+		values
+		(
+			#{mb_id}
+			, #{hi_name}
+			, #{hi_brand}
+			, #{hi_manufacturer}
+			, #{hi_year}
+			, now()
+			, now()
+		)
+	</insert>
+	
+	
+	<!-- 희망 용품 목록 -->
+	<select id="getHopeItemList" parameterType="String" resultType="org.walkies.domain.HopeItemVO">
+		select
+			hi_no
+			, mb_id
+			, hi_name
+			, hi_brand
+			, hi_manufacturer
+			, hi_year
+			, hi_result
+			, hi_regdate
+			, hi_moddate
+		from tbl_hope_item
+		where mb_id = #{mb_id}
+		order by hi_no desc
+	</select>
+
+</mapper>

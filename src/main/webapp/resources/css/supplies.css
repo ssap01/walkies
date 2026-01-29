@@ -1,0 +1,208 @@
+@charset "utf-8";
+
+
+.sp-sb-wrap {overflow:hidden;}
+.sp-sb-goods {display:flex; animation:sp-slide 40s linear infinite;}
+.sp-sb-goods img {width:310px; margin:0 10px; border-radius:15px;}
+
+
+@keyframes sp-slide {
+	0% { transform:translateX(0); }
+	100% { transform:translateX(calc(-330px*7)); }
+}
+
+
+@media screen and (min-width:1400px) {
+    .sp-bn-bg {
+		background:url('../imgs/supplies/sp-walking.jpg') no-repeat center center;
+		background-size:cover;
+	}
+
+
+	.sp-need-container {height:480px; background:url('../imgs/supplies/sp-container-bg.png');}
+	.sp-need-wrap {display:flex; align-items:center; width:1300px; margin:0 auto;}
+    .sp-need-bg {
+		width:780px; height:480px;
+        background:url("../imgs/supplies/sp-need-bg.jpg") no-repeat center center; background-size: cover;
+    }
+	.sp-need-content {width:520px; height:400px; padding:0 65px; text-align:center; background:#ebe5d5;}
+    .sp-need-content h4 {padding-top:60px;}
+	.sp-need-content .sp-bar {width:20px; height:5px; margin:30px auto; background:#fccb4f;}
+	.sp-need-btn {margin:65px auto 0; background:none;}
+
+
+	.sp-cozy-wrap, .sp-distinct-wrap {display:flex; height:430px;}
+
+	.sp-cozy-content {width:430px; background:#ebe5d5;}
+	.sp-cozy-content h4 {padding:90px 60px 0 0; text-align:right;}
+	.sp-cozy-content .sp-bar {
+		width:20px; height:5px; margin:30px 0 30px 350px;
+		background:#fccb4f;
+	}
+	.sp-cozy-content p {padding-right:60px; text-align:right;}
+	.sp-cozy-btn {margin:45px 0 0 250px; background:none;}
+
+	.sp-distinct-content {width:430px; background:#ebe5d5;}
+    .sp-distinct-content h4 {padding:90px 0 0 60px;}
+	.sp-distinct-content .sp-bar {
+		width:20px; height:5px; margin:30px 0px 30px 60px;
+		background:#fccb4f;
+	}
+	.sp-distinct-content p {padding-left:60px;}
+	.sp-distinct-btn {margin:45px 0 0 60px; background:none;}
+
+	.sp-cozy-bg1 {
+		width:870px; height:100%;
+        background:url("../imgs/supplies/sp-cozy-bg.jpg") no-repeat center center; background-size:cover;
+	}
+	.sp-cozy-bg2 {
+		width:550px; height:100%;
+		background:url("../imgs/supplies/sp-cozy-dogth.jpg") no-repeat center center; background-size:cover;
+	}
+	.sp-cozy-bg3 {
+		width:320px; height:100%;
+		background:url(../imgs/supplies/sp-cozy-dog.jpg) no-repeat center center; background-size:cover;
+	}
+}
+
+
+
+@media screen and (min-width:1050px) and (max-width:1399px) {
+    .sp-bn-bg {
+		background:url('../imgs/supplies/sp-walking.jpg') no-repeat center center;
+		background-size:cover;
+	}
+
+
+	.sp-need-container {height:400px; background:url('../imgs/supplies/sp-container-bg.png') left center;}
+	.sp-need-wrap {display:flex; width:1000px; margin:0 auto;}
+    .sp-need-bg {
+		width:580px; height:400px;
+        background:url("../imgs/supplies/sp-need-bg.jpg") no-repeat center center; background-size: cover;
+    }
+	.sp-need-content {width:420px; height:400px; padding:0 40px; background:#ebe5d5;}
+    .sp-need-content h4 {padding-top:60px; text-align:center;}
+	.sp-need-content .sp-bar {width:20px; height:5px; margin:30px auto;	background:#fccb4f;}
+	.sp-need-content p { text-align:center; }
+	.sp-need-btn {margin:65px auto 0; background:none;}
+
+
+	.sp-cozy-wrap, .sp-distinct-wrap {display:flex; height:350px;}
+
+	.sp-cozy-content {width:330px; height:100%; background:#ebe5d5; }
+	.sp-cozy-content h4 {padding:40px 45px 0 0; text-align:right;}
+	.sp-cozy-content .sp-bar {width:20px; height:5px; margin:30px 0 30px 260px;	background:#fccb4f;}
+	.sp-cozy-content p {padding:0 45px; text-align:right;}
+	.sp-cozy-btn {margin:45px 0 0 165px; background:none;}
+
+	.sp-distinct-content {width:430px; height:100%;	background:#ebe5d5;}
+    .sp-distinct-content h4 {padding:50px 0 0 60px ; text-align:left;}
+	.sp-distinct-content .sp-bar {
+		width:20px; height:5px; margin:30px 0px 30px 60px;
+		background:#fccb4f;
+	}
+	.sp-distinct-content p { padding-left:60px; text-align:left; }
+	.sp-distinct-btn {margin:45px 0 0 60px; background:none;}
+
+	.sp-cozy-bg1 {
+		width:670px; height:100%;
+        background:url("../imgs/supplies/sp-cozy-bg.jpg") no-repeat center center; background-size:cover;
+	}
+	.sp-cozy-bg2 {
+		width:570px; height:100%;
+		background:url("../imgs/supplies/sp-cozy-dogth.jpg") no-repeat center center; background-size:cover;
+	}
+}
+
+
+
+@media screen and (min-width:750px) and (max-width:1049px) {
+    .sp-bn-bg {
+		background:url('../imgs/supplies/sp-walking.jpg') no-repeat center center;
+		background-size:cover;
+	}
+	
+	.sp-need-container {height:400px; background:url('../imgs/supplies/sp-container-bg.png') center center;}
+	.sp-need-wrap {display:flex; padding:0 15px;}
+    .sp-need-bg {
+		width:55%; height:400px;
+        background:url("../imgs/supplies/sp-need-bg.jpg") no-repeat center center; background-size: cover;
+    }
+	.sp-need-content {width:45%; height:400px; padding:0 30px; text-align:center; background:#ebe5d5;}
+    .sp-need-content h4 {padding-top:60px;}
+	.sp-need-content p {width:235px; margin:0 auto;}
+	.sp-need-content .sp-bar {width:20px; height:5px; margin:30px auto;	background:#fccb4f;}
+	.sp-need-btn {margin:65px auto 0; background:none;}
+
+
+	.sp-cozy-wrap, .sp-distinct-wrap {display:flex; height:350px; text-align:center;}
+	.sp-cozy-content {width:45%; height:100%; background:#ebe5d5;}
+	.sp-cozy-content h4 {padding-top:50px;}
+	.sp-cozy-content .sp-bar {width:20px; height:5px; margin:30px auto;	background:#fccb4f;}
+	.sp-cozy-btn {margin:50px auto 0; background:none;}
+
+	.sp-distinct-content {width:40%; height:100%; background:#ebe5d5;}
+    .sp-distinct-content h4 {padding-top:50px;}
+	.sp-distinct-content .sp-bar {width:20px; height:5px; margin:30px auto; background:#fccb4f;}
+	.sp-distinct-btn {margin:50px auto 0; background:none;}
+	
+	.sp-cozy-bg1 {
+		width:55%; height:100%;
+        background:url("../imgs/supplies/sp-cozy-bg.jpg") no-repeat center center;
+		background-size:cover;
+	}
+	.sp-cozy-bg2 {
+		width:60%; height:100%;
+		background:url("../imgs/supplies/sp-cozy-dogth.jpg") no-repeat center center;
+		background-size:cover;
+	}
+	.sp-cozy-bg3 {display:none;}
+}
+
+
+
+@media screen and (max-width:749px) {
+	.sp-bn-bg {
+		background:url('../imgs/supplies/sp-walking-mb.jpg') no-repeat center center;
+		background-size:cover;
+	}
+	
+
+	section {width:350px; margin:0 auto;}
+
+	.sp-need-container {width:350px; margin:0 auto; text-align:center;}
+    .sp-need-bg {
+		height:300px;
+        background:url("../imgs/supplies/sp-need-mb-bg.jpg") no-repeat center center;
+		background-size: cover; border-radius:15px 15px 0 0;
+    }
+	.sp-need-content {padding:30px 30px 35px; background:#ebe5d5; border-radius:0 0 15px 15px;}
+	.sp-need-content .sp-bar {width:20px; height:5px; margin:25px auto;	background:#fccb4f;}
+	.sp-need-btn {margin:25px auto 0; background:none;}
+
+
+	.sp-cozy-wrap {position:relative; width:100%; height:610px; text-align:center;}
+	.sp-cozy-content {
+		position:absolute; top:300px; width:100%; padding:30px 30px 35px;
+		background:#ebe5d5; border-radius:0 0 15px 15px;
+	}
+	.sp-cozy-content .sp-bar {width:20px; height:5px; margin:25px auto;	background:#fccb4f;}
+	.sp-cozy-btn {margin:25px auto 0; background:none;}
+	
+	.sp-distinct-wrap {position:relative; width:100%; text-align:center;}
+	.sp-distinct-content {padding:30px 30px 35px; background:#ebe5d5; border-radius:0 0 15px 15px;}
+	.sp-distinct-content .sp-bar {width:20px; height:5px; margin:25px auto;	background:#fccb4f;}
+	.sp-distinct-btn {margin:25px auto 0; background:none;}
+	
+	.sp-cozy-bg1 {
+		position:absolute; left:0; top:0; width:350px; height:300px;
+        background:url("../imgs/supplies/sp-cozy-mb-bg.jpg") no-repeat center center;
+		background-size:cover; border-radius:15px 15px 0 0;
+	}
+	.sp-cozy-bg2 {
+		width:350px; height:300px;
+		background:url("../imgs/supplies/sp-cozy-dogth-mb.jpg") no-repeat center center;
+		background-size:cover; border-radius:15px 15px 0 0;
+	}
+	.sp-cozy-bg3 {display:none;}
+}

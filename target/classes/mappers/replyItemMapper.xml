@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.walkies.mappers.reply.item">
+	
+	<!-- 용품 댓글 등록 -->
+	<insert id="register" parameterType="org.walkies.reply.item.ReplyItemVO">
+		insert into tbl_item_reply
+		(
+			im_no
+			, re_writer
+			, re_content
+			, re_regdate
+		)
+		values
+		(
+			#{im_no}
+			, #{re_writer}
+			, #{re_content}
+			, now()
+		)
+	</insert>
+	
+	<!-- 용품 댓글 목록 -->
+	<select id="getReplyList" parameterType="int" resultType="org.walkies.reply.item.ReplyItemVO">
+		select
+			re_no
+		    , im_no
+		    , re_writer
+		    , re_content
+		    , re_regdate
+		from tbl_item_reply
+		where im_no = #{im_no}
+		order by re_no desc
+	</select>
+	
+	<!-- 용품 댓글 조회 -->
+	<select id="getReplyItemOne" parameterType="org.walkies.reply.item.ReplyItemVO" resultType="org.walkies.reply.item.ReplyItemVO">
+		select * from tbl_item_reply
+		where im_no = #{im_no} and re_no = #{re_no}
+	</select>
+	
+	<!-- 용품 댓글 수정 -->
+	<update id="modify" parameterType="org.walkies.reply.item.ReplyItemVO">
+		update tbl_item_reply set
+	        re_content = #{re_content}
+	        , re_regdate = now()
+	    where re_no = #{re_no} and im_no = #{im_no}
+	</update>
+	
+	<!-- 용품 댓글 삭제 -->
+	<delete id="delete" parameterType="org.walkies.reply.item.ReplyItemVO">
+	    delete from tbl_item_reply
+	    where re_no = #{re_no} and im_no = #{im_no}
+	</delete>
+
+</mapper>

@@ -1,0 +1,150 @@
+@charset "utf-8";
+
+
+@media screen and (min-width:1400px) {
+    .pwg-bn-bg {background:url("../imgs/walking/bn-walking.jpg") no-repeat center center; background-size:cover;}
+
+
+    .pwg-pre-wrap {display:flex; color:#f6f6f6; text-align:center;}
+    .pwg-pre-wrap > div {width:25%; height:550px; box-shadow:0 0 0 0 rgba(0, 0, 0, 0.9) inset; transition:all 0.4s ease-in;}
+    .pwg-pre-wrap > div:hover {width:35%; box-shadow:0 0 0 250px rgba(0, 0, 0, 0.3) inset;}
+
+    .pwg-pre-bg1 {background:url('../imgs/walking/pwg-pre-bg-1.jpg') no-repeat center center; background-size:cover;}
+    .pwg-pre-bg2 {background:url('../imgs/walking/pwg-pre-bg-2.jpg') no-repeat center center; background-size:cover;}
+    .pwg-pre-bg3 {background:url('../imgs/walking/pwg-pre-bg-3.jpg') no-repeat center center; background-size:cover;}
+    .pwg-pre-bg4 {background:url('../imgs/walking/pwg-pre-bg-4.jpg') no-repeat center center; background-size:cover;}
+
+    .pwg-pre-wrap h4 { margin:50px auto 90px;}
+    .pwg-pre-wrap p {width:250px; margin:220px auto 90px;}
+    .pwg-pre-btn {margin:0 auto; color:#f6f6f6; border:2px solid #f6f6f6; overflow: hidden;}
+    .pwg-pre-btn::before {background:rgba(0, 0, 0, 0.3);}
+
+
+    .pwg-time-wrap {display:flex;}
+    .pwg-time-wrap > div {height:450px;}
+    .pwg-time-bg1, .pwg-time-bg4 {width:650px;}
+    .pwg-time-bg2, .pwg-time-bg3 {width:150px;}
+
+    .pwg-time-bg1 {background: url('../imgs/walking/pwg-time-bg-1.png') no-repeat center center; background-size:cover;}
+    .pwg-time-bg2 {background: url('../imgs/walking/pwg-time-bg-2.png') no-repeat center center; background-size:cover;}
+    .pwg-time-bg3 {background: url('../imgs/walking/pwg-time-bg-4.png') no-repeat center center; background-size:cover;}
+    .pwg-time-bg4 {background: url('../imgs/walking/pwg-time-bg-3.png') no-repeat center center; background-size:cover;}
+
+    .pwg-time-contents {width:500px; padding:80px; text-align: center; background:#fdf1d4;}
+    .pwg-time-bar {width:20px; height:5px; margin:30px auto; background:#fccb4f;}
+    .pwg-time-btn {margin:75px auto 0;}
+}
+
+
+
+@media screen and (min-width:1050px) and (max-width:1399px) {
+    .pwg-bn-bg {background:url("../imgs/walking/bn-walking.jpg") no-repeat center center; background-size:cover;}
+
+
+    .pwg-pre-wrap {display:flex; color:#f6f6f6; text-align:center;}
+    .pwg-pre-wrap > div {width:25%; height:450px; box-shadow:0 0 0 0 rgba(0, 0, 0, 0.9) inset; transition:all 0.4s ease-in;}
+    .pwg-pre-wrap > div:hover {width:35%; box-shadow:0 0 0 250px rgba(0, 0, 0, 0.3) inset;}
+
+    .pwg-pre-bg1 {background: url('../imgs/walking/pwg-pre-bg-1.jpg') no-repeat center center; background-size:cover;}
+    .pwg-pre-bg2 {background: url('../imgs/walking/pwg-pre-bg-2.jpg') no-repeat center center; background-size:cover;}
+    .pwg-pre-bg3 {background: url('../imgs/walking/pwg-pre-bg-3.jpg') no-repeat center center; background-size:cover;}
+    .pwg-pre-bg4 {background: url('../imgs/walking/pwg-pre-bg-4.jpg') no-repeat center center; background-size:cover;}
+
+    .pwg-pre-wrap h4 { margin:50px auto 0;}
+    .pwg-pre-wrap p {width:200px; margin:150px auto 60px;}
+    .pwg-pre-btn {margin:0 auto; color:#f6f6f6; border:2px solid #f6f6f6; overflow: hidden;}
+    .pwg-pre-btn::before {background:rgba(0, 0, 0, 0.3);}
+
+
+    .pwg-time-wrap {display:flex;}
+    .pwg-time-wrap > div {height:400px;}
+    .pwg-time-bg1, .pwg-time-bg4 {width:500px;}
+    .pwg-time-bg2, .pwg-time-bg3 {width:100px;}
+
+    .pwg-time-bg1 {background: url('../imgs/walking/pwg-time-bg-1.png') no-repeat center center; background-size:cover;}
+    .pwg-time-bg2 {background: url('../imgs/walking/pwg-time-bg-2.png') no-repeat center center; background-size:cover;}
+    .pwg-time-bg3 {background: url('../imgs/walking/pwg-time-bg-4.png') no-repeat center center; background-size:cover;}
+    .pwg-time-bg4 {background: url('../imgs/walking/pwg-time-bg-3.png') no-repeat center center; background-size:cover;}
+
+    .pwg-time-contents {width:400px; padding:50px; text-align: center; background:#fdf1d4;}
+    .pwg-time-bar {width:20px; height:5px; margin:30px auto; background:#fccb4f;}
+    .pwg-time-btn {margin:95px auto 0;}
+}
+
+
+
+@media screen and (min-width:750px) and (max-width:1049px) {
+    .pwg-bn-bg {background:url("../imgs/walking/bn-walking-tb.jpg") no-repeat center center; background-size:cover;}
+
+
+    .pwg-pre-wrap {display:flex; flex-wrap:wrap; color:#f6f6f6;}
+    .pwg-pre-wrap > div {position:relative; width:50%; height:250px; padding:50px;}
+
+    .pwg-pre-bg1 { background: url('../imgs/walking/pwg-pre-bg-tb-1.jpg') no-repeat center center; background-size:cover; }
+    .pwg-pre-bg2 { background: url('../imgs/walking/pwg-pre-bg-tb-2.jpg') no-repeat center center; background-size:cover; }
+    .pwg-pre-bg3 { background: url('../imgs/walking/pwg-pre-bg-tb-3.jpg') no-repeat center center; background-size:cover; }
+    .pwg-pre-bg4 { background: url('../imgs/walking/pwg-pre-bg-tb-4.jpg') no-repeat center center; background-size:cover; }
+
+    .pwg-pre-wrap p { width:200px; padding-top:20px; }
+    .pwg-pre-btn {position:absolute; right:30px; bottom:50px; color:#f6f6f6; border:2px solid #f6f6f6;}
+
+
+    .pwg-time-wrap {display:flex; margin:0;}
+    .pwg-time-wrap > div {height:400px;}
+    .pwg-time-bg1, .pwg-time-bg4 {width:45%;}
+    .pwg-time-bg2, .pwg-time-bg3 {width:5%;}
+
+    .pwg-time-bg1 {background: url('../imgs/walking/pwg-time-bg-1.png') no-repeat center center; background-size:cover;}
+    .pwg-time-bg2 {background: url('../imgs/walking/pwg-time-bg-2.png') no-repeat center center; background-size:cover;}
+    .pwg-time-bg3 {background: url('../imgs/walking/pwg-time-bg-4.png') no-repeat center center; background-size:cover;}
+    .pwg-time-bg4 {background: url('../imgs/walking/pwg-time-bg-3.png') no-repeat center center; background-size:cover;}
+
+    .pwg-time-contents {width:50%; padding:50px 0; text-align: center; background:#fdf1d4;}
+    .pwg-time-bar {width:20px; height:5px; margin:30px auto; background:#fccb4f;}
+    .pwg-time-contents p {width:280px; margin:0 auto;}
+    .pwg-time-btn {margin:95px auto 0;}
+}
+
+
+
+@media screen and (max-width:749px) {
+    .pwg-bn-bg {background:url("../imgs/walking/bn-walking-mb.jpg") no-repeat center center; background-size:cover;}
+
+
+    section {width:350px; margin:0 auto;}
+
+    .pwg-pre-wrap > div {height:450px; margin-top:25px; color:#f6f6f6; text-align:center; border-radius:10px;}
+    .pwg-pre-wrap > div:nth-child(1) {margin:0;}
+    .pwg-pre-item:first-child {margin-top:0;}
+
+    .pwg-pre-bg1 {background: url('../imgs/walking/pwg-pre-bg-mb-1.jpg') no-repeat center center; background-size:cover;}
+    .pwg-pre-bg2 {background: url('../imgs/walking/pwg-pre-bg-mb-2.jpg') no-repeat center center; background-size:cover;}
+    .pwg-pre-bg3 {background: url('../imgs/walking/pwg-pre-bg-mb-3.jpg') no-repeat center center; background-size:cover;}
+    .pwg-pre-bg4 {background: url('../imgs/walking/pwg-pre-bg-mb-4.jpg') no-repeat center center; background-size:cover;}
+
+    .pwg-pre-wrap h4 {padding-top:50px;}
+    .pwg-pre-wrap p {width:200px; margin:150px auto 25px;}
+    .pwg-pre-btn {margin:70px auto 0; color:#f6f6f6; border:2px solid #f6f6f6;}
+
+
+    .pwg-time-wrap {position:relative; width:100%; height:450px;}
+    .pwg-time-bg1, .pwg-time-contents, .pwg-time-bg4 {position:absolute; border-radius:10px;}
+    .pwg-time-bg2, .pwg-time-bg3 {display:none;}
+
+    .pwg-time-bg1 {
+        width:100%; height:100%;
+        background:url('../imgs/walking/pwg-time-bg-mb-1.jpg') no-repeat center center;
+        background-size:cover;
+    }
+    .pwg-time-bg4 {
+        width:100%; height:100%;
+        background: url('../imgs/walking/pwg-time-bg-mb-3.jpg') no-repeat center center;
+        background-size:cover;
+    }
+
+    .pwg-time-contents {width:100%; height:100%; color:#f6f6f6; text-align:center; z-index:9;}
+    .pwg-time-contents h4 {margin:80px 0 30px;}
+    .pwg-time-contents p {width:280px; margin:30px auto 80px; }
+    .pwg-time-bar {width:20px; height: 5px; margin:0 auto; background:#fccb4f;}
+    .pwg-time-btn {margin:50px auto 0; color:#f6f6f6; border:2px solid #f6f6f6;}
+}

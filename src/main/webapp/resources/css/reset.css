@@ -1,0 +1,66 @@
+@charset "utf-8";
+
+
+@import url('https://cdn.rawgit.com/moonspam/NanumSquare/master/nanumsquare.css');
+@import url('https://fonts.googleapis.com/css2?family=Merienda:wght@300..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@1.0.6/css/SpoqaHanSansNeo.css');
+/*font-family:"NanumSquare", "Noto Sans KR", sans-serif;*/
+/*font-family:"Merienda", cursive;*/
+/*font-family:"Noto Sans KR", sans-serif;*/
+/*font-family:"Spoqa Han Sans Neo", "Noto Sans KR", sans-serif;*/
+
+
+
+*, *::before, *::after {margin:0; padding:0; box-sizing:border-box;}
+html, body {
+    padding-top:env(safe-area-inset-top);
+    padding-bottom:env(safe-area-inset-bottom);
+}
+body {
+    font-family:"NanumSquare", "Noto Sans KR", sans-serif; color:#222;
+    background:#f2f2f2;
+}
+h1,h2,h3,h4,h5,h6 {font-weight:600;}
+h2 {font-family:"Merienda", cursive;}
+h2 span {font-weight:300;}
+ul, ol {list-style:none; margin:0; padding:0;}
+a, button, input, select, textarea, label {
+    display:block;
+    font-family:inherit; font-size:inherit; color:#222; text-decoration:none;
+    background:none;
+    border:0; outline:0;
+    cursor:pointer;
+}
+img {
+	display:block;
+	max-width:100%; height:auto; 
+	border:0; outline:0;
+}
+
+.btn-lg {font-size:17px; margin:0 5px;}
+.btn-blank {margin:0 5px;}
+
+
+
+@media screen and (min-width:1400px) {
+    body, button, input {font-size:16px;}
+}
+
+
+
+@media screen and (min-width:1050px) and (max-width:1399px) {
+    body, button, input {font-size:15px;}
+}
+
+
+
+@media screen and (min-width:750px) and (max-width:1049px) {
+    body, button, input {font-size:14px;}
+}
+
+
+
+@media screen and (max-width:749px) {
+    body, button, input {font-size:14px;}
+}

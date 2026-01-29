@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.walkies.mappers.user.rental">
+	
+	<!-- 용품 대여 등록 -->
+	<insert id="register" parameterType="org.walkies.domain.RentalItemVO">
+		insert into tbl_rental_item
+		(
+			im_no
+			, mb_id
+			, ri_start_date
+			, ri_end_date
+			, ri_return_date
+			, ri_regdate
+			, ri_moddate
+		)
+		values
+		(
+			#{im_no}
+			, #{mb_id}
+			, #{ri_start_date}
+			, #{ri_end_date}
+			, #{ri_return_date}
+			, now()
+			, now()
+		)
+	</insert>
+	
+	<!-- 용품 대여 상태 변경(대여중) -->
+	<update id="setRentalAble" parameterType="int">
+		update tbl_item set
+			im_rental_able = 2
+		where im_no = #{im_no}
+	</update>
+	
+	<!-- 용품 대여 목록 -->
+	<select id="getWalkiesList" parameterType="String" resultType="org.walkies.domain.RentalItemDTO">
+		select
+			ri.ri_no
+			, ri.ri_start_date
+			, ri.ri_end_date
+			, ri.ri_return_date
+			, ri.ri_regdate
+			, ri.ri_moddate
+			, ri.im_no
+			, i.im_name
+			, i.im_brand
+			, i.im_manufacturer
+			, i.im_year
+			, i.im_rental_price
+			, i.im_type
+			, i.im_thumbnail
+			, i.im_model_no
+			, i.im_serial_no
+			, i.im_rental_able
+			, ri.mb_id
+			, m.mb_name
+			, m.mb_nickname
+			, m.mb_gender
+			, m.mb_mail
+			, m.mb_phone
+			, m.mb_zipcode
+			, m.mb_addr
+		from tbl_rental_item as ri
+			join tbl_item as i
+			on ri.im_no = i.im_no
+			join tbl_member as m
+			on ri.mb_id = m.mb_id
+		where ri.mb_id = #{mb_id} and ri.ri_return_date is null
+		order by ri.ri_moddate desc
+	</select>
+
+</mapper>

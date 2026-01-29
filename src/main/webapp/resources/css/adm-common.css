@@ -1,0 +1,228 @@
+@charset "utf-8";
+
+
+
+.mt10 { margin-top:10px; }
+.mt30 { margin-top:30px; }
+.mt50 { margin-top:50px; }
+
+.msg-wrap { width:350px; margin:50px auto; font-size:15px; text-align:center; }
+.msg-wrap a { display:inline-block; }
+
+
+.search-wrap { width:350px; margin:0 auto; }
+
+
+
+@media screen and (min-width:1050px) {
+	
+    #trigger, .mb { display:none; }
+
+
+	nav {
+	    position:fixed; left:0; top:0;
+	    width:180px; height:100vh; background:#333; z-index:9;
+	}
+    nav a { color:#f6f6f6; }
+    
+    h1 { padding-top:50px; font-size:20px; text-align:center; }
+    h1 span, h2 span { font-weight:300; }
+    
+    #main-menu { position:absolute; left:0; top:150px; width:100%; padding:0; }
+    #main-menu > li { position:relative; }
+    #main-menu > li > a { width:100%; height:35px; text-align:center; line-height:33px; border-bottom:1px dashed #aaa; }
+    #main-menu > li:first-child > a { border-top:1px dashed #aaa; }
+    #main-menu > li > a:hover { color:rgb(250, 30, 100); }
+    .sub-menu { display:none; width:100%; padding:10px 0; background:rgba(0,0,0,0.85); }
+    .sub-menu a {
+        width:100%; height:35px; font-size:15px; text-align:center; line-height:33px;
+        transition:all 0.2s ease-in;
+    }
+    .sub-menu a:hover { background:rgba(250, 30, 100, 0.8); }
+    
+    .top-menu {
+    	position:absolute; left:0; bottom:50px;
+    	width:100%; padding:0; color:#f6f6f6; text-align:center;
+    }
+
+    
+    
+    .adm-bn {
+    	display:flex; justify-content:center;
+    	width:calc(100% - 180px); height:200px; margin-left:180px; padding-top:80px;
+    	color:#f6f6f6; background:#222;
+    }
+    h2 { font-size:42px; }
+    
+    
+    
+    section { width:calc(100% - 180px); margin-left:180px; padding:50px 50px 200px; }
+    h3 { font-size:28px; text-align:center; }
+    h4 { font-size: 22px; }
+
+
+
+    footer {
+    	width:calc(100% - 180px); margin-left:180px; padding:20px 50px;
+    	font-size:13px;
+    }
+    .ft-wrap { display:flex; justify-content:space-between; }
+    .ft-wrap p { width:590px; }
+    .sns { display:flex; }
+    .sns a { padding-left:15px; font-size:24px; }
+    
+}
+
+
+
+@media screen and (min-width:600px) and (max-width:1049px) {
+	
+    .dt { display:none; }
+
+    header.dark { background:rgba(0,0,0,0.8); }
+    nav { height:100%; }
+    nav a { color:#fff; }
+
+    .logo {
+        position:absolute; left:50%; top:0;
+        transform:translate(-50%, 0);
+    }
+
+    #trigger {
+        position:absolute; right:30px; top:18px;
+        width:30px; height:20px;
+    }
+    #trigger span {
+        position:absolute; left:0; width:100%; height:2px;
+        background:#f2f5d4;
+        transition:all 0.4s ease-in;
+    }
+    #trigger span:nth-child(1) { top:0; }
+    #trigger span:nth-child(2) { top:9px; background:#f5b6de; }
+    #trigger span:nth-child(3) { bottom:0; }
+    
+    #main-menu {
+        position:absolute; left:-1100px; top:50px;
+        width:75%; height:100vh; padding-top:100px;
+        text-align:center;
+        background:rgba(10, 70, 150, 0.9); opacity:0;
+        transition:all 0.4s ease-in;
+    }
+    #main-menu > li > a { padding:20px 0; font-size:24px; }
+    #main-menu > li > a:hover { color:rgb(250, 30, 100); }
+    .sub-menu {
+        display:none; padding:10px 0;
+        background:rgba(250, 30, 100, 0.8);
+        box-shadow:0 0 25px rgba(0,0,0,0.7) inset;
+    }
+    .sub-menu a { padding:10px 0; font-size:20px; }
+
+    /*===== 트리거 버튼을 클릭했을 때 =====*/
+    #trigger.active span:nth-child(1) { width:85%; transform:translateY(9px) rotate(-135deg); }
+    #trigger.active span:nth-child(2) { opacity:0; }
+    #trigger.active span:nth-child(3) { width:85%; transform:translateY(-9px) rotate(135deg); }
+    #main-menu.active { left:0; opacity:1; }
+
+    .top-menu { display:flex; position:absolute; left:30px; top:3px; }
+    .top-menu a { padding-right:15px; font-size:30px; }
+    
+    
+    
+    
+    .adm-bn {
+    	display:flex; justify-content:center;
+    	width:calc(100% - 180px); height:200px; margin-left:180px; padding-top:80px;
+    	color:#f6f6f6; background:#222;
+    }
+    h2 { font-size:40px; }
+    
+    
+    
+    section { width:calc(100% - 180px); margin-left:180px; padding:50px 50px 200px; }
+    h3 { font-size:26px; text-align:center; }
+    h4 { font-size: 20px; }
+    
+    
+    
+
+
+    footer {
+        padding:40px 0 60px; font-size:13px; color:#f6f6f6;
+        background:#02155f;
+    }
+    .ft-wrap { width:350px; margin:0 auto; text-align:center; }
+    .ft-wrap p:nth-child(1) { width:300px; margin:0 auto; }
+    .ft-wrap p:nth-child(2) { margin-top:15px; }
+    .sns { display:flex; justify-content:center; margin-top:25px; }
+    .sns a { padding:0 15px; font-size:30px; color:#f6f6f6; }
+    
+}
+
+
+
+
+
+@media screen and (max-width:599px) {
+	
+    .dt { display:none; }
+
+    header.dark { background:rgba(0,0,0,0.8); }
+    nav { height:100%; }
+    nav a { color:#fff; }
+
+    .logo {
+        position:absolute; left:50%; top:0;
+        transform:translate(-50%, 0);
+    }
+
+    #trigger {
+        position:absolute; left:15px; top:17px;
+        width:30px; height:20px;
+    }
+    #trigger span {
+        position:absolute; left:0; width:100%; height:2px;
+        background:#f2f5d4;
+        transition:all 0.4s ease-in;
+    }
+    #trigger span:nth-child(1) { top:0; }
+    #trigger span:nth-child(2) { top:9px; background:#f5b6de; }
+    #trigger span:nth-child(3) { bottom:0; }
+    
+    #main-menu {
+        position:absolute; left:-650px; top:50px;
+        width:100%; height:100vh; padding-top:100px;
+        text-align:center;
+        background:rgba(10, 70, 150, 0.9); opacity:0;
+        transition:all 0.4s ease-in;
+    }
+    #main-menu > li > a { padding:20px 0; font-size:24px; }
+    #main-menu > li > a:hover { color:rgb(250, 30, 100); }
+    .sub-menu {
+        display:none; padding:10px 0;
+        background:rgba(250, 30, 100, 0.8);
+        box-shadow:0 0 25px rgba(0,0,0,0.7) inset;
+    }
+    .sub-menu a { padding:10px 0; font-size:20px; }
+
+    /*===== 트리거 버튼을 클릭했을 때 =====*/
+    #trigger.active span:nth-child(1) { width:85%; transform:translateY(9px) rotate(-135deg); }
+    #trigger.active span:nth-child(2) { opacity:0; }
+    #trigger.active span:nth-child(3) { width:85%; transform:translateY(-9px) rotate(135deg); }
+    #main-menu.active { left:0; opacity:1; }
+
+    .top-menu { display:flex; position:absolute; right:15px; top:3px; }
+    .top-menu a { padding-left:10px; font-size:30px; }
+
+
+    /*===== footer =====*/
+    footer {
+        padding:40px 0 60px; font-size:13px; color:#f6f6f6;
+        background:#02155f;
+    }
+    .ft-wrap { width:350px; margin:0 auto; text-align:center; }
+    .ft-wrap p:nth-child(1) { width:300px; margin:0 auto; }
+    .ft-wrap p:nth-child(2) { margin-top:15px; }
+    .sns { display:flex; justify-content:center; margin-top:25px; }
+    .sns a { padding:0 15px; font-size:30px; color:#f6f6f6; }
+    
+}

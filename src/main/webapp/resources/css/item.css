@@ -1,0 +1,289 @@
+@charset "UTF-8";
+
+
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang&display=swap');
+/*font-family:"Gowun Batang", serif;*/
+
+
+
+/*========== item list(admin) ==========*/
+.im-info-wrap > li {
+	width:350px; margin-top:30px;
+	background:#dfe8ea;
+	border-radius:10px;
+}
+.im-info-wrap h4 {padding:30px 0 15px; text-align:center;}
+.im-info-wrap img {width:50%; margin:0 auto;}
+.im-info-wrap p {
+	margin:0 30px; padding:5px 0;
+	font-size:15px;
+	border-bottom:1px dashed #999;
+}
+.im-info-wrap .brand {padding-top:20px;}
+.im-info-wrap .moddate {padding-bottom:20px; border:0;}
+.im-info-btn {display:flex; justify-content:center; margin:20px 0 30px;}
+
+
+
+/*========== rental list(user) ==========*/
+.im-info-wrap .rental_able {padding-bottom:20px; border:0;}
+.im-rental-btn {display:flex; justify-content:center; padding-bottom:30px;}
+
+
+
+@media screen and (min-width:1400px) {
+	/*========== register ==========*/
+	.im-reg-wrap {width:850px; margin:0 auto; padding:0;}
+	.im-reg-wrap li {padding:5px 0;}
+	input[type="radio"] {display:none;}
+	input[type="radio"]:checked + label {background:#068; border:1px solid #068;}
+	.im-reg-wrap li:last-child {display:flex; justify-content:center; padding-top:40px;}
+	
+	
+	
+	/*========== list(admin) ==========*/
+	.im-info-wrap {
+		display:flex; justify-content:space-between;
+		padding:0;
+		flex-wrap:wrap;
+	}
+	
+	
+	
+	/*========== view ==========*/
+	.im-view-wrap {display:flex; justify-content:space-between; margin-top:50px;}
+	.im-view-wrap img {width:400px;}
+	.im-view-info {
+		width:600px; padding:50px;
+		background:#e2e2e2;
+		border-radius:20px;
+	}
+	.im-view-info h3 {font-family:"Gowun Batang", serif; font-size:42px; color:#350035; text-align:center;}
+	.im-view-info p.brand {padding-top:25px;}
+	.im-view-info p {margin:0; padding:5px 0;}
+	.im-view-subinfo {
+		width:400px; padding:50px;
+		background:#e2e2e2;
+		border-radius:20px;
+	}
+	
+	.im-view-content img {width:100%;}
+	
+	.im-view-container {margin-top:50px; text-align:center;}
+	
+	.re-reg-wrap li:first-child {display:flex; flex-direction:row-reverse;}
+	.re-reg-wrap li:nth-child(2) {padding-top:5px;}
+	
+	.re-list-wrap {margin-top:10px; padding:20px; border-top:1px dashed #ccc;}
+	.re-list-wrap li {display:flex; justify-content:space-between;}
+	.im-group-btn .btn {margin:0 5px;}
+	
+	.re-mod-list li:first-child {display:flex;}
+	.re-mod-list li:nth-child(2) {margin-top:5px;}
+	
+	
+	
+	/*========== rental ==========*/
+	.ri-frm-wrap {width:350px; margin:50px auto;}
+	.ri-frm-wrap li {display:flex; align-items:center; padding:5px 0;}
+	.ri-frm-wrap li label {width:230px;}
+	.ri-frm-wrap li:last-child {display:flex; justify-content:center; padding-top:30px;}
+}
+
+
+
+@media screen and (min-width:1050px) and (max-width:1399px) {
+	/*========== register ==========*/
+	.im-reg-wrap {width:850px; margin:0 auto; padding:0;}
+	.im-reg-wrap li {padding:5px 0;}
+	input[type="radio"] {display:none;}
+	input[type="radio"]:checked + label {background:#068; border:1px solid #068;}
+	.im-reg-wrap li:last-child {display:flex; justify-content:center; padding-top:40px;}
+	
+	
+	
+	/*========== list(admin) ==========*/
+	.im-info-wrap {
+		display:flex; justify-content:space-between;
+		padding:0;
+		flex-wrap:wrap;
+	}
+	.im-info-wrap > li {
+		width:350px; margin:30px 10px 0;
+		background:#dfe8ea;
+		border-radius:10px;
+	}
+	.im-info-wrap h4 {padding:30px 0 15px; text-align:center;}
+	.im-info-wrap img {width:50%; margin:0 auto;}
+	.im-info-wrap p {
+		margin:0 30px; padding:5px 0;
+		font-size:15px;
+		border-bottom:1px dashed #999;
+	}
+	.im-info-wrap .brand {padding-top:20px;}
+	.im-info-wrap .moddate {padding-bottom:20px; border:0;}
+	.im-group-btn {display:flex; justify-content:center; margin:15px 0 40px;}
+	
+	
+	
+	/*========== list(user) ==========*/
+	.im-info-wrap .rental_able {padding-bottom:20px; border:0;}
+	.im-info-btn {display:flex; justify-content:center; padding-bottom:30px;}
+	
+	
+	
+	/*========== view ==========*/
+	.im-view-wrap {
+		display:flex; justify-content:space-between;
+		position:relative;
+		margin-top:50px;
+	}
+	.im-view-wrap img {width:350px;}
+	.im-view {
+		width:55%; padding:50px;
+		background:#e2e2e2;
+		border-radius:20px;
+	}
+	.im-view p.brand {padding-top:25px;}
+	.im-view p {margin:0; padding:5px 0;}
+	.im-view-btn {position:absolute; right:45px; bottom:60px;}
+	
+	.im-view-content img {width:100%;}
+	
+	.im-view-container {margin-top:50px; text-align:center;}
+	
+	.re-reg-wrap li:first-child {display:flex; flex-direction:row-reverse;}
+	.re-reg-wrap li:nth-child(2) {padding-top:5px;}
+	
+	.re-list-wrap {margin-top:10px; padding:20px; border-top:1px dashed #ccc;}
+	.re-list-wrap li {display:flex; justify-content:space-between;}
+	.im-group-btn .btn {margin:0 5px;}
+	
+	.re-mod-list li:first-child {display:flex;}
+	.re-mod-list li:nth-child(2) {margin-top:5px;}
+	
+	
+	
+	/*========== rental ==========*/
+	.ri-frm-wrap {width:350px; margin:50px auto;}
+	.ri-frm-wrap li {display:flex; align-items:center; padding:5px 0;}
+	.ri-frm-wrap li label {width:230px;}
+	.ri-frm-wrap li:last-child {display:flex; justify-content:center; padding-top:30px;}
+}
+
+
+
+@media screen and (min-width:750px) and (max-width:1049px) {
+	/*========== register ==========*/
+	.im-reg-wrap {width:850px; margin:0 auto; padding:0;}
+	.im-reg-wrap li {padding:5px 0;}
+	input[type="radio"] {display:none;}
+	input[type="radio"]:checked + label {background:#068; border:1px solid #068;}
+	.im-reg-wrap li:last-child {display:flex; justify-content:center; padding-top:40px;}
+	
+	
+	
+	/*========== list(admin) ==========*/
+	.im-info-wrap {
+		display:flex; justify-content:space-between;
+		padding:0;
+		flex-wrap:wrap;
+	}
+	
+	
+	
+	/*========== view ==========*/
+	.im-view-wrap {
+		display:flex; justify-content:space-between;
+		position:relative;
+		margin-top:50px;
+	}
+	.im-view-wrap img {width:350px;}
+	.im-view {
+		width:55%; padding:50px;
+		background:#e2e2e2;
+		border-radius:20px;
+	}
+	.im-view p.brand {padding-top:25px;}
+	.im-view p {margin:0; padding:5px 0;}
+	.im-view-btn {position:absolute; right:45px; bottom:60px;}
+	
+	.im-view-content img {width:100%;}
+	
+	.im-view-container {margin-top:50px; text-align:center;}
+	
+	.re-reg-wrap li:first-child {display:flex; flex-direction:row-reverse;}
+	.re-reg-wrap li:nth-child(2) {padding-top:5px;}
+	
+	.re-list-wrap {margin-top:10px; padding:20px; border-top:1px dashed #ccc;}
+	.re-list-wrap li {display:flex; justify-content:space-between;}
+	.im-group-btn .btn {margin:0 5px;}
+	
+	.re-mod-list li:first-child {display:flex;}
+	.re-mod-list li:nth-child(2) {margin-top:5px;}
+	
+	
+	
+	/*========== rental ==========*/
+	.ri-frm-wrap {width:350px; margin:50px auto;}
+	.ri-frm-wrap li {display:flex; align-items:center; padding:5px 0;}
+	.ri-frm-wrap li label {width:230px;}
+	.ri-frm-wrap li:last-child {display:flex; justify-content:center; padding-top:30px;}
+}
+
+
+
+@media screen and (max-width:749px) {
+	/*========== list(admin) ==========*/
+	.im-info-wrap {width:350px; margin:0 auto;}
+	.im-info-wrap > li {
+		margin-top:30px; 
+		background:#dfe8ea;
+		border-radius:10px;
+	}
+	.im-info-wrap h4 {padding:30px 0 15px; text-align:center;}
+	.im-info-wrap img {width:50%; margin:0 auto;}
+	.im-info-wrap p {margin:0 30px; padding:5px 0; border-bottom:1px dashed #999;}
+	.im-info-wrap .brand {padding-top:20px;}
+	.im-info-wrap .moddate {padding-bottom:20px; border:0;}
+	.im-group-btn {
+		display:flex; justify-content:center;
+		margin:20px 0 0; padding-bottom:30px;
+	}
+	
+	
+	
+	/*========== list(user) ==========*/
+	.im-info-wrap .rental_able {border:0;}
+	
+	
+	.im-view-wrap {width:350px; margin:0 auto;}
+	.im-view-wrap img {width:100%;}
+	.im-view {
+		margin-top:30px; padding:50px;
+		background:#e2e2e2;
+		border-radius:20px;
+	}
+	.im-view p.brand {padding-top:25px;}
+	.im-view p {margin:0; padding:5px 0;}
+	.im-view-btn {display:flex; justify-content:center; margin-top:30px;}
+	
+	.im-view-content img {width:100%;}
+	
+	.im-view-container {margin-top:30px; text-align:center;}
+	
+	
+	.re-reg-wrap, .re-list-wrap {padding:0;}
+	.re-reg-wrap li:first-child {display:flex; flex-direction:row-reverse;}
+	.re-reg-wrap li:nth-child(2) {padding-top:5px;}
+	
+	.re-list-wrap {
+		margin-top:5px; padding:20px;
+		background: #e2e2e2;
+		border-radius:10px;
+	}
+	.re-list-wrap li {display:flex; justify-content:space-between; padding:0;}
+	
+	.re-mod-list li:first-child {display:flex;}
+	.re-mod-list li:nth-child(2) {margin-top:5px;}
+}

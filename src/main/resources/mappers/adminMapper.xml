@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.walkies.mappers.admin">
+	
+	<!-- 회원 개수 -->
+	<select id="getMemberCnt" resultType="int">
+		select count(*) from tbl_member
+	</select>
+	
+	<!-- 성별 회원 개수 -->
+	<select id="getGenderCnt" parameterType="String" resultType="int">
+		select count(*) from tbl_member
+		where mb_gender = #{gender}
+	</select>
+	
+	<!-- 아이디 찾기 -->
+	<select id="idFind" parameterType="org.walkies.domain.MemberVO" resultType="org.walkies.domain.MemberVO">
+		select * from tbl_member
+		where mb_name = #{mb_name} and mb_mail = #{mb_mail} and mb_phone = #{mb_phone}
+	</select>
+	
+	<!-- 비밀번호 재설정 -->
+	<update id="resetPwd" parameterType="org.walkies.domain.MemberVO">
+		update tbl_member set
+			mb_pw = #{mb_pw}
+		where mb_name = #{mb_name} and mb_id = #{mb_id} and mb_phone = #{mb_phone}
+	</update>
+
+</mapper>

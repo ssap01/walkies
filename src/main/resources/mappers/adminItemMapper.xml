@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.walkies.mappers.admin.item">
+
+	<!-- 용품 등록 -->
+	<insert id="register" parameterType="org.walkies.domain.ItemVO">
+		insert into tbl_item
+		(
+			staff_id
+			, im_name
+			, im_brand
+			, im_manufacturer
+			, im_year
+			, im_rental_price
+			, im_type
+			, im_thumbnail
+			, im_content
+			, im_model_no
+			, im_serial_no
+			, im_regdate
+			, im_moddate
+		)
+		values
+		(
+			#{staff_id}
+			, #{im_name}
+			, #{im_brand}
+			, #{im_manufacturer}
+			, #{im_year}
+			, #{im_rental_price}
+			, #{im_type}
+			, #{im_thumbnail}
+			, #{im_content}
+			, #{im_model_no}
+			, #{im_serial_no}
+			, now()
+			, now()
+		)
+	</insert>
+	
+	
+	<!-- 용품 목록 -->
+	<select id="getItemList" resultType="org.walkies.domain.ItemVO">
+		select * from tbl_item
+		where im_rental_able = 1 or im_rental_able = 2
+		order by im_moddate desc
+	</select>
+	
+	
+	<!-- 미전시 용품 목록 -->
+	<select id="getUnableList" resultType="org.walkies.domain.ItemVO">
+		select * from tbl_item
+		where im_rental_able = 0
+		order by im_moddate desc
+	</select>
+	
+	
+	<!-- 용품 조회 -->
+	<select id="getItemOne" parameterType="int" resultType="org.walkies.domain.ItemVO">
+		select * from tbl_item
+		where im_no = #{im_no}
+	</select>
+	
+	
+	<!-- 용품 수정 -->
+	<update id="modify" parameterType="org.walkies.domain.ItemVO">
+		update tbl_item set
+			staff_id = #{staff_id}
+			, im_name = #{im_name}
+			, im_brand = #{im_brand}
+			, im_manufacturer = #{im_manufacturer}
+			, im_year = #{im_year}
+			, im_rental_price = #{im_rental_price}
+			, im_type = #{im_type}
+			, im_thumbnail = #{im_thumbnail}
+			, im_content = #{im_content}
+			, im_model_no = #{im_model_no}
+			, im_serial_no = #{im_serial_no}
+			, im_moddate = now()
+		where im_no = #{im_no}
+	</update>
+	
+	
+	<!-- 용품 삭제 -->
+	<delete id="delete" parameterType="int">
+		delete from tbl_item
+		where im_no = #{im_no}
+	</delete>
+	
+	
+	<!-- 용품 전시 설정 -->
+	<update id="setRentalAble" parameterType="int">
+		update tbl_item set
+			im_rental_able = 1
+		where im_no = #{im_no}
+	</update>
+
+</mapper>

@@ -1,0 +1,230 @@
+@charset "utf-8";
+
+
+@media screen and (min-width:1400px) {
+	.pr-bn-bg {
+		background:url('../imgs/pet-registration/pr-dt-bg.jpg') no-repeat center center;
+		background-size: cover;
+	}
+
+
+	.pr-sys-wrap {display:flex; justify-content:space-between; height:450px;}
+	.pr-sys-bg {
+		width:650px; height:100%;
+		background:url(../imgs/pet-registration/pr-system-dt-bg.jpg) no-repeat; border-radius:15px;
+	}
+	.pr-sys-contents {
+		width:600px; height:100%; padding:50px; text-align:center;
+		background:#ebe5d5; border-radius:15px;
+	}
+	.pr-sys-contents .pr-sys-txt1 {margin-top:70px; font-size:22px; color:#466928;}
+	.pr-sys-contents .pr-sys-txt2 {margin-top:10px;}
+	.pr-sys-btn {margin:80px auto 0;}
+   
+
+
+	.pr-steps-wrap {display:flex; text-align:center; background:#d6dac8;}
+	.pr-step-wrap:nth-child(2n) {background:#b6c2ac;}
+	.pr-step-wrap {width:25%; padding:40px 0;}
+	.pr-step-wrap h4 {
+		width:120px; margin:0 auto; padding:10px 0 12px;
+		font-size:20px; color:#f6f6f6; background:#466928; border-radius:35px;
+		box-shadow:0 0 15px rgba(0,0,0,0.4) inset;
+	}
+	.pr-steps-bg {width:300px; height:200px; margin:30px auto; border-radius:15px;}
+	.pr-step-wrap p {width:250px; margin:20px auto 0;}
+
+	.pr-steps-bg1 {background: url("../imgs/pet-registration/pr-steps-dt-bg1.jpg");}
+	.pr-steps-bg2 {background: url("../imgs/pet-registration/pr-steps-dt-bg2.jpg");}
+	.pr-steps-bg3 {background: url("../imgs/pet-registration/pr-steps-dt-bg3.jpg");}
+	.pr-steps-bg4 {background: url("../imgs/pet-registration/pr-steps-dt-bg4.jpg");}
+
+
+	.pr-faq-container {display:flex; justify-content:space-between;}
+	.pr-faq-container > div {width:625px;}
+
+	.pr-faq-wrap {position:relative; width:100%; margin-bottom:60px; text-align:center;}
+	.pr-faq-wrap input {display:none;}
+	.pr-faq-wrap label {
+		display:block; width:100%; height:50px;
+		line-height:48px; background:#deb938; border-radius:25px; cursor:pointer;
+		transition:all 0.2s ease-in;
+	}
+	.pr-faq-wrap .pr-faq-content {
+		position:absolute; top:50px; width:100%; height:0;
+		line-height:50px; background:#f8ec99; border-radius:0 0 25px 25px;
+		transition:all 0.3s ease-in; overflow:hidden;
+	}
+
+	input:checked + label {border-radius:25px 25px 0 0;}
+	input:checked ~ .pr-faq-content {height:50px;}
+}
+
+
+
+@media screen and (min-width:1050px) and (max-width:1399px) {
+	.pr-bn-bg {
+		background: url('../imgs/pet-registration/pr-dt-bg.jpg') no-repeat center center;
+		background-size: cover;
+	}
+
+
+	.pr-sys-wrap {display:flex; justify-content:space-between; height:450px;}
+	.pr-sys-bg {
+		width:550px; height:100%;
+		background:url(../imgs/pet-registration/pr-system-dt-bg.jpg) no-repeat; border-radius:15px;
+	}
+	.pr-sys-contents {
+		width:420px; height:100%; padding:50px; text-align:center;
+		background:#ebe5d5; border-radius:15px;
+	}
+	.pr-sys-contents .pr-sys-txt1 {margin-top:50px; font-size:20px; color:#466928;}
+	.pr-sys-contents .pr-sys-txt2 {width:300px; margin:10px auto 0;}
+	.pr-sys-btn {margin:70px auto 0;}
+
+
+	.pr-steps-wrap {display:flex; justify-content:space-between; text-align:center; flex-wrap:wrap;}
+	.pr-step-wrap {width:480px; padding:40px 0; background:#ebe5d5; border-radius:15px;}
+	.nodt {margin-top:30px;}
+	.pr-step-wrap h4 {
+		width:120px; margin:0 auto; padding:10px 0 12px;
+		font-size:20px; color:#f6f6f6; background:#466928; border-radius:35px;
+		box-shadow:0 0 15px rgba(0,0,0,0.4) inset;
+	}
+	.pr-steps-bg {width:300px; height:200px; margin:30px auto; border-radius:15px;}
+	.pr-step-wrap p {width:250px; margin:20px auto 0;}
+
+	.pr-steps-bg1 {background:url("../imgs/pet-registration/pr-steps-dt-bg1.jpg");}
+	.pr-steps-bg2 {background:url("../imgs/pet-registration/pr-steps-dt-bg2.jpg");}
+	.pr-steps-bg3 {background:url("../imgs/pet-registration/pr-steps-dt-bg3.jpg");}
+	.pr-steps-bg4 {background:url("../imgs/pet-registration/pr-steps-dt-bg4.jpg");}
+
+
+	.pr-faq-container {display:flex; justify-content:space-between;}
+	.pr-faq-container > div {width:480px;}
+
+	.pr-faq-wrap {position:relative; width:100%; margin-bottom:60px; text-align:center;}
+	.pr-faq-wrap input {display:none;}
+	.pr-faq-wrap label {
+		display:block; width:100%; height:50px;
+		line-height:48px; background:#deb938; border-radius:25px; cursor:pointer;
+		transition:all 0.2s ease-in;
+	}
+	.pr-faq-wrap .pr-faq-content {
+		position: absolute; top:50px; width:100%; height:0;
+		line-height:50px; background:#f8ec99; border-radius:0 0 25px 25px;
+		transition:all 0.3s ease-in; overflow:hidden;
+	}
+
+	input:checked + label {border-radius:25px 25px 0 0;}
+	input:checked ~ .pr-faq-content {height:50px;}
+}
+
+
+
+@media screen and (min-width:750px) and (max-width:1049px) {
+	.pr-bn-bg {
+		background: url('../imgs/pet-registration/pr-tb-bg.jpg') no-repeat center center;
+		background-size: cover;
+	}
+
+
+	.pr-sys-wrap {display:flex; justify-content:space-between; height:400px;}
+	.pr-sys-bg {
+		width:55%; height:100%;
+		background:url(../imgs/pet-registration/pr-system-dt-bg.jpg) no-repeat; border-radius:15px;
+	}
+	.pr-sys-contents {
+		width:42%; height:100%; padding:40px 30px; text-align:center;
+		background:#ebe5d5; border-radius:15px;
+	}
+	.pr-sys-contents .pr-sys-txt1 {width:200px; margin:40px auto 0; font-size:18px; color:#466928;}
+	.pr-sys-contents .pr-sys-txt2 {width:245px; margin:10px auto 0;}
+	.pr-sys-btn {margin:55px auto 0;}
+
+
+	.pr-steps-wrap {display:flex; justify-content:space-between; flex-wrap:wrap; text-align:center;}
+	.pr-step-wrap {width:48%; padding:40px 0; background:#ebe5d5; border-radius:15px;}
+	.nodt {margin-top:30px;}
+	.pr-step-wrap h4 {
+		width:120px; margin:0 auto; padding:8px 0 10px;
+		font-size:18px; color:#f6f6f6; background:#466928; border-radius:35px;
+		box-shadow:0 0 15px rgba(0,0,0,0.4) inset;
+	}
+	.pr-steps-bg {width:270px; height:200px; margin:30px auto; border-radius:15px;}
+	.pr-step-wrap p {width:250px; margin:20px auto 0;}
+
+	.pr-steps-bg1 {background:url("../imgs/pet-registration/pr-steps-dt-bg1.jpg");}
+	.pr-steps-bg2 {background:url("../imgs/pet-registration/pr-steps-dt-bg2.jpg");}
+	.pr-steps-bg3 {background:url("../imgs/pet-registration/pr-steps-dt-bg3.jpg");}
+	.pr-steps-bg4 {background:url("../imgs/pet-registration/pr-steps-dt-bg4.jpg");}
+
+
+	.pr-faq-container {display:flex; justify-content:space-between;}
+	.pr-faq-container > div {width:48%;}
+
+	.pr-faq-wrap {position:relative; width:100%; margin-bottom:60px; text-align:center;}
+	.pr-faq-wrap input {display:none;}
+	.pr-faq-wrap label {
+		display:block; width:100%; height:50px;
+		line-height:48px; background:#deb938; border-radius:25px 25px 0 0;
+	}
+	.pr-faq-wrap .pr-faq-content {
+		position: absolute; top:50px; width:100%; height:50px;
+		line-height:50px; background:#f8ec99; border-radius:0 0 25px 25px;	overflow:hidden;
+	}
+}
+
+
+
+@media screen and (max-width:749px) {
+	.pr-bn-bg {
+		background: url('../imgs/pet-registration/pr-mb-bg.jpg') no-repeat center center;
+		background-size: cover;
+	}
+
+
+	section {width:350px; margin:0 auto;}
+
+	.pr-sys-bg {
+		height:300px;
+		background:url(../imgs/pet-registration/pr-system-dt-bg.jpg) no-repeat center center; background-size:cover; border-radius:15px 15px 0 0;
+	}
+	.pr-sys-contents {
+		height:335px; padding:30px 30px 35px; text-align:center;
+		background:#ebe5d5; border-radius:15px;
+	}
+	.pr-sys-contents .pr-sys-txt1 {width:200px; margin:20px auto 0; font-size:18px; color:#466928;}
+	.pr-sys-contents .pr-sys-txt2 {width:245px; margin:10px auto 0;}
+	.pr-sys-btn {margin:30px auto 0;}
+
+
+	.pr-steps-wrap {text-align:center;}
+	.pr-step-wrap {margin-bottom:20px; padding:30px 0; background:#ebe5d5; border-radius:15px;}
+	.nodt {margin-top:30px;}
+	.pr-step-wrap h4 {
+		width:120px; margin:0 auto; padding:8px 0 10px;
+		font-size:18px; color:#f6f6f6; background:#466928; border-radius:35px;
+		box-shadow:0 0 15px rgba(0,0,0,0.4) inset;
+	}
+	.pr-steps-bg {width:300px; height:200px; margin:25px auto; border-radius:15px;}
+	.pr-step-wrap p {width:250px; margin:20px auto 0;}
+
+	.pr-steps-bg1 {background:url("../imgs/pet-registration/pr-steps-dt-bg1.jpg");}
+	.pr-steps-bg2 {background:url("../imgs/pet-registration/pr-steps-dt-bg2.jpg");}
+	.pr-steps-bg3 {background:url("../imgs/pet-registration/pr-steps-dt-bg3.jpg");}
+	.pr-steps-bg4 {background:url("../imgs/pet-registration/pr-steps-dt-bg4.jpg");}
+
+
+	.pr-faq-container {height:430px;}
+	.pr-faq-wrap {position:relative; width:100%; margin-bottom:60px; text-align:center;}
+	.pr-faq-wrap input {display:none;}
+	.pr-faq-wrap label {
+		display:block; width:100%; height:50px;
+		line-height:48px; background:#deb938; border-radius:25px 25px 0 0;
+	}
+	.pr-faq-wrap .pr-faq-content {
+		position: absolute; top:50px; width:100%; height:50px;
+		line-height:50px; background:#f8ec99; border-radius:0 0 25px 25px;	overflow:hidden;
+	}
+}

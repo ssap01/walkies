@@ -1,0 +1,122 @@
+@charset "utf-8";
+
+
+h4 {text-align:center;}
+
+
+.ht-pv-wrap > div {width:350px;}
+.ht-pv-bg {height:300px; color:#f6f6f6; border-radius:15px 15px 0 0;}
+.ht-pv-bg h4 {padding-top:50px; text-transform:uppercase;}
+.ht-pv-contents {padding:40px; background:#cdbaa5; border-radius:0 0 15px 15px;}
+.ht-pv-contents .ht-pv-bar {width:150px; height:3px;  margin:10px auto 35px; background:#806545;}
+
+.ht-pv-bg1 {background:url('../imgs/health/ht-vaa.jpg') no-repeat;}
+.ht-pv-bg2 {background:url('../imgs/health/ht-health.jpg') no-repeat;}
+.ht-pv-bg3 {background:url('../imgs/health/ht-safe.jpg') no-repeat;}
+
+
+
+@media screen and (min-width:1400px) {
+    .ht-bn-bg {background:url("../imgs/health/ht-bn-dt-bg.jpg") no-repeat center center; background-size:cover;}
+
+
+    .ht-pre-wrap {display:flex; height:460px;}
+    .ht-pre-contents {width:460px; height:100%; padding:85px 0; text-align:center; background:#ebe5d5;}
+    .ht-pre-contents > p {width:250px; margin:0 auto;}
+    .ht-pre-bar {width:20px; height:5px; margin:30px auto; background:#fccb4f;}
+    .ht-pre-btn {margin:70px auto 0;}
+
+    .ht-pre-bg1 {width:660px; height:100%; background: url('../imgs/health/ht-dt-st.jpg') no-repeat; background-size:cover;}
+    .ht-pre-bg2 {width:180px; height:100%; background: url('../imgs/health/ht-dt-st-right.jpg') no-repeat; background-size:cover;}
+    .ht-pre-bg3 {width:180px; height:100%; background: url('../imgs/health/ht-dt-no-left.jpg') no-repeat; background-size:cover;}
+    .ht-pre-bg4 {width:660px; height:100%; background: url('../imgs/health/ht-dt-no.jpg') no-repeat; background-size:cover;}
+
+
+    .ht-pv-container {padding:40px 50px; background: #ebe5d5;}
+    .ht-pv-container > p {width:450px; margin:0 auto; text-align:center;}
+
+    .ht-pv-wrap {display:flex; justify-content:space-between; margin-top:40px;}
+}
+
+
+
+@media screen and (min-width:1050px) and (max-width:1399px) {
+    .ht-bn-bg {
+        background:url("../imgs/health/ht-bn-dt-bg.jpg") no-repeat center center; 
+        background-size:cover;
+    }
+
+
+    .ht-pre-wrap {display:flex; height:400px;}
+    .ht-pre-contents {width:400px; height:100%; padding:60px 0; text-align:center; background:#ebe5d5;}
+    .ht-pre-contents > p {width:250px; margin:0 auto;}
+    .ht-pre-bar {width:20px; height:5px; margin:30px auto; background:#fccb4f;}
+    .ht-pre-btn {margin:70px auto 0;}
+
+    .ht-pre-bg1 {width:500px; height:100%; background: url('../imgs/health/ht-dt-st.jpg') no-repeat; background-size:cover;}
+    .ht-pre-bg2 {width:100px; height:100%; background: url('../imgs/health/ht-dt-st-right.jpg') no-repeat; background-size:cover;}
+    .ht-pre-bg3 {width:100px; height:100%; background: url('../imgs/health/ht-dt-no-left.jpg') no-repeat; background-size:cover;}
+    .ht-pre-bg4 {width:500px; height:100%; background: url('../imgs/health/ht-dt-no.jpg') no-repeat; background-size:cover;}
+
+
+    .ht-pv-container {padding:40px 50px; background: #ebe5d5;}
+    .ht-pv-container > p {width:450px; margin:0 auto; text-align:center;}
+
+    .ht-pv-wrap {display:flex; justify-content:center; margin-top:40px;}
+    .ht-pv-wrap > div {margin:0 25px;}
+    .dn {display:none;}
+}
+
+
+
+@media screen and (min-width:750px) and (max-width:1049px) {
+	.ht-bn-bg {background:url("../imgs/health/ht-bn-tb-bg.jpg") no-repeat center center; background-size:cover;}
+
+
+	.ht-pre-wrap {display:flex; height:400px; margin:0;}
+    .ht-pre-contents {width:45%; height:100%; padding:60px 0; text-align:center; background:#ebe5d5;}
+    .ht-pre-contents > p {width:250px; margin:0 auto;}
+    .ht-pre-bar {width:20px; height:5px; margin:30px auto; background:#fccb4f;}
+    .ht-pre-btn {margin:70px auto 0;}
+
+    .ht-pre-bg1 {width:47%; height:100%; background:url('../imgs/health/ht-dt-st.jpg') no-repeat; background-size:cover;}
+    .ht-pre-bg2 {width:8%; height:100%; background:url('../imgs/health/ht-dt-st-right.jpg') no-repeat; background-size:cover;}
+    .ht-pre-bg3 {width:8%; height:100%; background:url('../imgs/health/ht-dt-no-left.jpg') no-repeat; background-size:cover;}
+    .ht-pre-bg4 {width:52%; height:100%; background:url('../imgs/health/ht-dt-no.jpg') no-repeat; background-size:cover;}
+
+
+    .ht-pv-container {padding:40px 10px; background: #ebe5d5;}
+    .ht-pv-container > p {width:450px; margin:0 auto; text-align:center;}
+
+    .ht-pv-wrap {display:flex; justify-content:center; margin-top:40px;}
+    .ht-pv-wrap > div {margin:0 15px;}
+    .dn {display:none;}
+}
+
+
+
+@media screen and (max-width:749px) {
+    .ht-bn-bg {
+        background:url("../imgs/health/ht-bn-mb-bg.jpg") no-repeat center center; 
+        background-size:cover;
+    }
+
+
+    section {width:350px; margin:0 auto;}
+
+    .ht-pre-wrap {margin:0;}
+    .ht-pre-contents {height:280px; padding:30px; text-align:center; background:#ebe5d5;}
+    .ht-pre-contents > p {width:250px; margin:0 auto;}
+    .ht-pre-bar {width:20px; height:5px; margin:20px auto; background:#fccb4f;}
+    .ht-pre-btn {margin:40px auto 0;}
+
+    .ht-pre-bg1 {height:250px; background:url('../imgs/health/ht-dt-st.jpg') no-repeat; background-size:cover;}
+    .ht-pre-bg2, .ht-pre-bg3 {display:none;}
+    .ht-pre-bg4 {height:250px; background:url('../imgs/health/ht-dt-no.jpg') no-repeat; background-size:cover;}
+
+
+    .ht-pv-container > p {width:250px; margin:0 auto; text-align:center;}
+
+    .ht-pv-wrap {margin-top:20px;}
+    .ht-pv-wrap > div {margin-top:20px;}
+}

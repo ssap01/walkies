@@ -1,0 +1,175 @@
+@charset "UTF-8";
+
+
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang&display=swap');
+/*font-family:"Gowun Batang", serif;*/
+
+
+
+/*========== item list(admin) ==========*/
+.pet-info-wrap > li {
+	width:350px; margin-top:30px;
+	background:#dfe8ea;
+	border-radius:10px;
+}
+.pet-info-wrap h4 {padding:30px 0 15px; text-align:center;}
+.pet-info-wrap img {width:50%; margin:0 auto;}
+.pet-info-wrap p {
+	margin:0 30px; padding:5px 0;
+	font-size:15px;
+	border-bottom:1px dashed #999;
+}
+.pet-info-wrap .breed {padding-top:20px;}
+.pet-info-wrap .moddate {padding-bottom:20px; border:0;}
+.pet-info-btn {display:flex; justify-content:center; margin:20px 0 30px;}
+
+
+/*========== rental list(user) ==========*/
+.pet-info-wrap .rental_able {padding-bottom:20px; border:0;}
+.btn {display:flex; justify-content:center; padding-bottom:30px;}
+
+.pet-group-btn {display:flex; justify-content:center; margin:15px 0;}
+
+.lightbox {
+	display:none;
+	position:fixed; top:0; left:0;
+	width:100%; height:100%;
+	background:rgba(0,0,0,0.6);
+	z-index:999;
+}
+.lightbox-inner {
+	position:absolute; top:50%; left:50%;
+	padding:50px 10px 30px;
+	color:#ff0000; text-align:center;
+	background:#fff;
+	border-radius:10px;
+	box-shadow:0 10px 30px rgba(0,0,0,0.3);
+	transform:translate(-50%,-50%);
+}
+.btn-area {display:flex; margin-top:30px;}
+
+
+
+@media screen and (min-width:1400px) {
+	/*========== register ==========*/
+	.pet-reg-wrap {width:850px; margin:0 auto; padding:0;}
+	.pet-reg-wrap li {display:flex; padding:5px 0;}
+	input[type="radio"] {display:none;}
+	input[type="radio"]:checked + label {background:#068; border:1px solid #068;}
+	.pet-reg-wrap li:last-child {display:flex; justify-content:center; padding-top:40px;}
+	
+	
+	/*========== list(admin) ==========*/
+	.pet-info-wrap {
+		display:flex; justify-content:center;
+		padding:0;
+		flex-wrap:wrap;
+	}
+	.pet-info-wrap > li {margin:30px 10px 0;}
+	
+	
+	/*========== rental ==========*/
+	.pet-frm-wrap {width:350px; margin:50px auto;}
+	.pet-frm-wrap li {display:flex; align-items:center; padding:5px 0;}
+	.pet-frm-wrap li label {width:230px;}
+	.pet-frm-wrap li:last-child {display:flex; justify-content:center; padding-top:30px;}
+}
+
+
+
+@media screen and (min-width:1050px) and (max-width:1399px) {
+	/*========== register ==========*/
+	.pet-reg-wrap {width:850px; margin:0 auto; padding:0;}
+	.pet-reg-wrap li {padding:5px 0;}
+	input[type="radio"] {display:none;}
+	input[type="radio"]:checked + label {background:#068; border:1px solid #068;}
+	.pet-reg-wrap li:last-child {display:flex; justify-content:center; padding-top:40px;}
+	
+	
+	/*========== list(admin) ==========*/
+	.pet-info-wrap {
+		display:flex; justify-content:center;
+		padding:0;
+		flex-wrap:wrap;
+	}
+	.pet-info-wrap > li {
+		width:350px; margin:30px 10px 0;
+		background:#dfe8ea;
+		border-radius:10px;
+	}
+	.pet-info-wrap h4 {padding:30px 0 15px; text-align:center;}
+	.pet-info-wrap img {width:50%; margin:0 auto;}
+	.pet-info-wrap p {
+		margin:0 30px; padding:5px 0;
+		font-size:15px;
+		border-bottom:1px dashed #999;
+	}
+	.pet-info-wrap .breed {padding-top:20px;}
+	.pet-info-wrap .moddate {padding-bottom:20px; border:0;}
+	
+	
+	/*========== list(user) ==========*/
+	.pet-info-wrap .rental_able {padding-bottom:20px; border:0;}
+	.pet-info-btn {display:flex; justify-content:center; padding-bottom:30px;}
+	
+	
+	/*========== rental ==========*/
+	.pet-frm-wrap {width:350px; margin:50px auto;}
+	.pet-frm-wrap li {display:flex; align-items:center; padding:5px 0;}
+	.pet-frm-wrap li label {width:230px;}
+	.pet-frm-wrap li:last-child {display:flex; justify-content:center; padding-top:30px;}
+}
+
+
+
+@media screen and (min-width:750px) and (max-width:1049px) {
+	/*========== register ==========*/
+	.pet-reg-wrap {width:850px; margin:0 auto; padding:0;}
+	.pet-reg-wrap li {padding:5px 0;}
+	input[type="radio"] {display:none;}
+	input[type="radio"]:checked + label {background:#068; border:1px solid #068;}
+	.pet-reg-wrap li:last-child {display:flex; justify-content:center; padding-top:40px;}
+	
+	
+	/*========== list(admin) ==========*/
+	.pet-info-wrap {
+		display:flex; justify-content:center;
+		padding:0;
+		flex-wrap:wrap;
+	}	
+	
+	
+	/*========== rental ==========*/
+	.pet-frm-wrap {width:350px; margin:50px auto;}
+	.pet-frm-wrap li {display:flex; align-items:center; padding:5px 0;}
+	.pet-frm-wrap li label {width:230px;}
+	.pet-frm-wrap li:last-child {display:flex; justify-content:center; padding-top:30px;}
+}
+
+
+
+@media screen and (max-width:749px) {
+	/*========== list(admin) ==========*/
+	.pet-info-wrap {width:350px; margin:0 auto;}
+	.pet-info-wrap > li {
+		margin-top:30px; 
+		background:#dfe8ea;
+		border-radius:10px;
+	}
+	.pet-info-wrap h4 {padding:30px 0 15px; text-align:center;}
+	.pet-info-wrap img {width:50%; margin:0 auto;}
+	.pet-info-wrap p {margin:0 30px; padding:5px 0; border-bottom:1px dashed #999;}
+	.pet-info-wrap .breed {padding-top:20px;}
+	.pet-info-wrap .moddate {padding-bottom:20px; border:0;}
+	
+	
+	/*========== list(user) ==========*/
+	
+	.pet-reg-wrap {padding:0;}
+	input[type="radio"] {display:none;}
+	input[type="radio"]:checked + label {background:#068; border:1px solid #068;}
+	.pet-reg-wrap li {display:flex;}
+	.pet-reg-wrap li:first-child {display:flex; flex-direction:row-reverse;}
+	.pet-reg-wrap li:nth-child(2) {padding-top:5px;}
+	
+}

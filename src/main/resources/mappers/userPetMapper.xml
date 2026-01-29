@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.walkies.mappers.user.pet">
+	
+	<!-- 마이펫 등록 -->
+	<insert id="register" parameterType="org.walkies.user.pet.PetVO">
+		insert into tbl_pet
+		(
+		    mb_id
+		    , pet_name
+		    , pet_breed
+		    , pet_birth
+		    , pet_weight
+		    , pet_gender
+		    , pet_regdate
+		    , pet_moddate
+		)
+		values
+		(
+			#{mb_id}
+			, #{pet_name}
+			, #{pet_breed}
+			, #{pet_birth}
+			, #{pet_weight}
+			, #{pet_gender}
+			, now()
+			, now()
+		)
+	</insert>
+	
+	
+	<!-- 마이펫 목록 -->
+	<select id="getPetList" parameterType="String" resultType="org.walkies.user.pet.PetVO">
+	    select * from tbl_pet
+	    where mb_id = #{mb_id}
+	    order by pet_regdate desc
+	</select>
+	
+	
+	
+	<!-- 마이펫 조회 -->
+	<select id="getPetOne" parameterType="int" resultType="org.walkies.user.pet.PetVO">
+		select * from tbl_pet
+		where pet_no = #{pet_no}
+	</select>
+	
+	<!-- 마이펫 수정 -->
+	<update id="modify" parameterType="org.walkies.user.pet.PetVO">
+		update tbl_pet set
+			mb_id  = #{mb_id}
+		    , pet_name = #{pet_name}
+		    , pet_breed = #{pet_breed}
+		    , pet_birth = #{pet_birth}
+		    , pet_weight = #{pet_weight}
+		    , pet_gender = #{pet_gender}
+		    , pet_moddate = now()
+		where pet_no = #{pet_no}
+	</update>
+	
+	
+	
+	<!-- 마이펫 삭제 -->
+	<delete id="delete" parameterType="int">
+		delete from tbl_pet
+		where pet_no = #{pet_no}
+	</delete>
+	
+</mapper>
